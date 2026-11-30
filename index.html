@@ -950,6 +950,32 @@
   .af-pesar{ display:flex; gap:5px; margin-top:6px; } .af-pesar input{ flex:1; min-width:0; text-align:center; padding:5px; }
   .af-pesar-btn{ width:100%; margin-top:6px; }
   .af-trend{ text-align:center; }
+  .mia-lbl{ font-size:.68rem; letter-spacing:.08em; text-transform:uppercase; color:var(--ink-2); font-weight:600; margin:12px 0 5px; }
+  .mia-lbl small{ text-transform:none; letter-spacing:0; }
+  .mia-days{ display:grid; grid-template-columns:repeat(7,1fr); gap:4px; }
+  .mia-d{ border-radius:8px; padding:7px 0 5px; font-family:"Rajdhani",sans-serif; font-weight:700; font-size:.95rem; border:1.5px solid var(--line); background:var(--surface-2); color:var(--ink); cursor:pointer; }
+  .mia-d small{ display:block; font-family:"IBM Plex Sans",sans-serif; font-weight:500; font-size:.58rem; margin-top:1px; }
+  .mia-d.full{ background:rgba(111,191,122,.22); border-color:var(--good); }
+  .mia-d.part{ background:rgba(237,161,0,.2); border-color:#eda100; }
+  .mia-d.free{ opacity:.65; }
+  .mia-ley{ display:flex; gap:10px; flex-wrap:wrap; font-size:.7rem; color:var(--ink-2); margin-top:5px; }
+  .mia-ley b{ display:inline-block; width:10px; height:10px; border-radius:3px; margin-right:4px; vertical-align:-1px; }
+  .mia-ley b.full{ background:var(--good); } .mia-ley b.part{ background:#eda100; } .mia-ley b.free{ background:var(--rest); }
+  .mia-meals{ display:flex; flex-wrap:wrap; gap:6px; }
+  .mia-obs{ width:100%; min-height:58px; }
+  .mia-go{ width:100%; margin-top:10px; justify-content:center; }
+  .mia-menu{ margin-top:14px; border-top:1px solid var(--line); padding-top:10px; }
+  .mia-menu h4{ font-family:"Rajdhani",sans-serif; font-size:1.05rem; margin:0 0 6px; }
+  .mia-tabs{ display:grid; grid-template-columns:repeat(7,1fr); gap:3px; margin-bottom:6px; }
+  .mia-tabs button{ border:0; border-radius:7px; padding:6px 0; font-size:.74rem; font-weight:700; background:var(--surface-2); color:var(--ink-2); cursor:pointer; }
+  .mia-tabs button.on{ background:var(--accent); color:var(--accent-ink); } .mia-tabs button.free{ opacity:.55; }
+  .mia-meal{ display:flex; gap:10px; padding:7px 0; border-top:1px dashed var(--line); font-size:.86rem; line-height:1.4; }
+  .mia-meal b{ min-width:78px; font-family:"Rajdhani",sans-serif; color:var(--accent); }
+  .mia-tot{ display:flex; justify-content:space-between; font-family:"IBM Plex Mono",monospace; font-size:.74rem; color:var(--ink-2); margin-top:6px; }
+  .mia-acc{ display:flex; gap:6px; flex-wrap:wrap; margin-top:8px; }
+  .mia-libre{ padding:12px; background:var(--surface-2); border-radius:8px; font-size:.86rem; }
+  .mia-compras{ margin-top:10px; background:var(--surface-2); border-radius:8px; padding:10px; font-size:.84rem; } .mia-compras ul{ margin:6px 0 8px; padding-left:18px; }
+  .mia-two{ display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:6px; } .mia-two .btn{ white-space:normal; min-height:56px; justify-content:center; }
   .af-trend-sym{ font-family:"Rajdhani",sans-serif; font-weight:700; font-size:1.7rem; line-height:1.1; } .af-trend-sym span{ font-size:1.05rem; }
   .af-trend-kg{ font-family:"IBM Plex Mono",monospace; font-weight:600; font-size:.88rem; }
   .af-trend-det{ text-align:left; margin-top:6px; font-size:.74rem; color:var(--ink-2); } .af-trend-det summary{ cursor:pointer; text-align:center; } .af-trend-det p{ margin:4px 0; }
@@ -3599,8 +3625,8 @@ function render(){
   else if(state.view==="guardar") renderGuardar();
 }
 /* ---- Guía fija: cómo subir una actualización a GitHub (para tenerla siempre a mano) ---- */
-const APP_VERSION = "v36";
-const APP_BUILD = "2026-11-30e";   // cambia en cada versión publicada: la app avisa cuando hay una nueva
+const APP_VERSION = "v37";
+const APP_BUILD = "2026-12-01a";   // cambia en cada versión publicada: la app avisa cuando hay una nueva
 const GUIA_PASOS = [
   { t:"Descargar", d:["Tocá el .zip que te pasa Claude","Queda en <b>Descargas</b>"] },
   { t:"Descomprimir", d:["Clic derecho en el zip → <b>Extraer todo</b> → <b>Extraer</b>","Se abre una carpeta con <code>index.html</code>, <code>sw.js</code> y <code>vid</code>"] },
@@ -5249,6 +5275,7 @@ function aliRenderRegistro(el){
   </div>
 
   <div class="today-panel">
+    <h3 class="pg-h3" style="margin-top:0;">✍️ Hacé tu menú <small>(elegí y cargá vos lo que comés en cada comida)</small></h3>
     ${ALI_MEALS.map(([k,l])=>{ const its = items.filter(x=>x.meal===k), t = aliTot(its);
       return `<div class="af-meal">
         <div class="af-meal-head"><b>${l}</b><span>${its.length?aliR(t.kcal)+" kcal · P "+aliR(t.p)+" · C "+aliR(t.c)+" · G "+aliR(t.f):""}</span></div>
@@ -5266,13 +5293,8 @@ function aliRenderRegistro(el){
     <p style="font-size:.78rem;color:var(--ink-2);margin:10px 0 0;" id="ali-status">Se guarda solo.</p>
   </div>
 
-  <div class="today-panel">
-    <h3 class="pg-h3" style="margin-top:0;">Últimos 7 días <small>(tocá una barra para ir a ese día)</small></h3>
-    ${aliWeek(d)}
-    ${hist.length?`<table class="ali-hist"><tr><th>Día</th><th>Kcal</th><th>Proteína</th><th>Peso</th><th>Agua</th></tr>
-    ${hist.map(k=>{ const x=aliData[k], t=aliTot(x.items); const prot = (x.items&&x.items.length)?aliR(t.p):aliN(x.proteina);
-      return `<tr><td><button class="pg-exlink" data-ali="go" data-d="${k}">${fmtShort(k)}</button></td><td>${t.kcal?aliR(t.kcal):"—"}</td><td>${prot?prot+" g":"—"}</td><td>${x.peso?x.peso+" kg":"—"}</td><td>${x.agua?x.agua+" 🥛":"—"}</td></tr>`; }).join("")}</table>`:""}
-  </div>`;
+  ${miaHtml()}
+`;
   aliWire();
 }
 function aliDraftCard(dr){
@@ -6530,13 +6552,7 @@ function rxMeta(el){
         ${RX.ayuno && RX.ayuno.start ? mtLi(true, "Tenés un ayuno en curso: cortalo con proteína.") : mtLi(null, "Si te sirve, el ayuno 14:10 o 16:8 ayuda a ordenar las comidas (solapa Ayuno).")}
       </ul></section>
     </div>
-    <div style="margin-top:14px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
-      <button class="btn btn-sm btn-primary" data-mt="ia" ${aiOn() && !MT.iaBusy ? "" : "disabled"}>✨ Plan semanal con IA</button>
-      ${!aiOn() ? `<span class="af-muted">Configurá la IA en Nutri IA para usarlo.</span>`:""}
-      ${MT.iaBusy ? `<span class="af-spin"></span><span class="af-muted">Armando tu semana…</span>`:""}
-    </div>
-    ${MT.iaErr ? `<div class="af-err">${aliEsc(MT.iaErr)}</div>`:""}
-    ${MT.iaTxt ? `<div class="mt-ia">${aliEsc(MT.iaTxt).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/^\s*[*-]\s+/gm,"• ").replace(/^#+\s*(.+)$/gm,"<b>$1</b>").replace(/\n/g,"<br>")}</div>`:""}
+    <div class="af-muted" style="margin-top:12px;">🍽️ El menú semanal con IA está en <button class="pg-exlink" data-rx="sub" data-k="registro">📅 Plan comidas</button>.</div>
     `}
     <p class="af-muted" style="margin:12px 0 0;">Son sugerencias generales a partir de tus datos, no reemplazan a un médico o nutricionista.</p>
   </div>`;
@@ -6653,6 +6669,124 @@ setInterval(()=>{
     try{ if(typeof Notification!=="undefined" && Notification.permission==="granted") new Notification("⚖️ Hora de pesarte", { body:"En ayunas. Cargalo en Alimentación → Mi meta.", icon:"icons/icon-192.png" }); }catch(_){}
   });
 }, 20000);
+
+/* ======================= 🍽️ MENÚ DE LA SEMANA CON IA =======================
+   En Plan comidas → Mi día, abajo. Elegís qué días hacés dieta (completa, parcial con las comidas que
+   quieras, o libre), dejás observaciones y la IA arma el menú de lunes a domingo con alimentos de la
+   zona (NEA) y las calorías/macros de tu plan. Se guarda en la nube ("alimentacion_cfg/menuIA"), así
+   se ve igual en la PC y en el celular. Cada lunes, al abrir la app, pregunta: mantener o armar nuevo. */
+const MIA_DIAS = [["lun","Lun"],["mar","Mar"],["mie","Mié"],["jue","Jue"],["vie","Vie"],["sab","Sáb"],["dom","Dom"]];
+const MIA_COMIDAS = [["desayuno","Desayuno"],["almuerzo","Almuerzo"],["merienda","Merienda"],["cena","Cena"]];
+const MIA = { cfg:{ dias:{ lun:"full", mar:"full", mie:"full", jue:"full", vie:"full", sab:"part", dom:"free" }, parcial:{ sab:["desayuno","almuerzo","merienda"] }, obs:"" },
+  menu:null, preguntado:"", busy:"", err:"", tab:"", verCompras:false };
+function miaLunes(ds){ const d = dsToDate(ds || todayStr()); const w = (d.getDay()+6)%7; d.setDate(d.getDate()-w); return todayStr(d); }
+function miaGuardar(){ try{ localStorage.setItem("entrenador-menu-ia", JSON.stringify({ cfg:MIA.cfg, menu:MIA.menu, preguntado:MIA.preguntado })); }catch(_){}
+  if(db) db.doc("alimentacion_cfg/menuIA").set(JSON.parse(JSON.stringify({ cfg:MIA.cfg, menu:MIA.menu||null, preguntado:MIA.preguntado||"" }))).catch(()=>{}); }
+function miaObjetivo(){
+  try{ const P = mtPlan(); if(P && !P.falta) return { kcal:P.kcal, p:P.prot, c:P.carb, g:P.gras }; }catch(_){}
+  return { kcal: aliN(aliCfg.kcal)||2000, p: aliN(aliCfg.p)||150, c: aliN(aliCfg.c)||200, g: aliN(aliCfg.f)||60 };
+}
+function miaComidasDe(k){ const t = MIA.cfg.dias[k]; return t==="free" ? [] : t==="part" ? (MIA.cfg.parcial[k]||[]) : MIA_COMIDAS.map(c=>c[0]); }
+function miaPrompt(soloDia){
+  const o = miaObjetivo();
+  const dias = MIA_DIAS.filter(([k])=> !soloDia || k===soloDia).map(([k,l])=>{ const cs = miaComidasDe(k);
+    return `${k} (${l}): ${MIA.cfg.dias[k]==="free" ? "LIBRE, no armar" : cs.length ? "armar " + cs.join(", ") + (cs.length<4 ? " (el resto de las comidas es libre)" : "") : "LIBRE"}`; }).join("\n");
+  return `Sos nutricionista deportivo en Resistencia, Chaco (Argentina, NEA). Armá un menú con alimentos fáciles de conseguir en la zona (pescados de río como surubí o boga, mandioca, zapallo, mamón, chipá, mbeyú, pollo, carne vacuna magra, huevos, legumbres, verduras y frutas de estación), en voseo y con cantidades concretas (gramos, unidades, tazas).
+Objetivo diario de un día con dieta completa: ${o.kcal} kcal · proteína ${o.p} g · carbohidratos ${o.c} g · grasas ${o.g} g. En los días parciales, cada comida armada respeta la proporción de ese objetivo.
+Persona: ${aliCfg.edad?aliCfg.edad+" años, ":""}${aliCfg.sexo==="f"?"mujer":"hombre"}, entrena pesas de lunes a viernes.
+Días:
+${dias}
+Observaciones de la persona (respetalas): ${MIA.cfg.obs ? MIA.cfg.obs : "ninguna"}
+Variá las comidas entre días. Sin diagnósticos médicos.
+Respondé SOLO JSON con esta forma: {"dias":{"lun":{"comidas":[{"c":"Desayuno","t":"detalle con cantidades"}],"kcal":0,"p":0,"c":0,"g":0}}${soloDia?"":`,"compras":["ingrediente con cantidad aproximada para la semana"]`}}. No incluyas los días LIBRE.`;
+}
+async function miaArmar(soloDia){
+  if(!aiOn()){ MIA.err = "Primero cargá la clave de Gemini en 💬 Asistentes → Nutri IA → Motor de IA."; return renderAlimentacion(); }
+  MIA.busy = soloDia || "semana"; MIA.err = ""; renderAlimentacion();
+  try{
+    const r = await aiJSON(miaPrompt(soloDia));
+    const dias = (r && r.dias) || {};
+    if(soloDia){
+      if(!dias[soloDia]) throw { message:"La IA no devolvió ese día. Probá de nuevo." };
+      MIA.menu = Object.assign({}, MIA.menu, { dias: Object.assign({}, (MIA.menu||{}).dias, { [soloDia]: dias[soloDia] }) });
+      toast("🔄 Día cambiado");
+    } else {
+      MIA.menu = { semana: miaLunes(), creado: Date.now(), dias, compras: Array.isArray(r.compras) ? r.compras.slice(0,60) : [] };
+      MIA.tab = MIA_DIAS.map(d=>d[0])[(dsToDate(todayStr()).getDay()+6)%7];
+      toast("✨ Menú de la semana listo");
+    }
+    MIA.preguntado = miaLunes(); miaGuardar();
+  }catch(e){ MIA.err = (typeof aiErrMsg==="function" ? aiErrMsg(e) : "") || (e && e.message) || "No se pudo armar el menú. Probá de nuevo."; }
+  finally{ MIA.busy = ""; renderAlimentacion(); }
+}
+function miaHtml(){
+  const esc = aliEsc, o = miaObjetivo(), c = MIA.cfg, m = MIA.menu;
+  const est = { full:["dieta","full"], part:["parcial","part"], free:["libre","free"] };
+  const parciales = MIA_DIAS.filter(([k])=> c.dias[k]==="part");
+  const tab = MIA.tab && m && m.dias && (m.dias[MIA.tab] || c.dias[MIA.tab]==="free") ? MIA.tab : (m && m.dias ? (MIA_DIAS.find(([k])=>m.dias[k])||["lun"])[0] : "lun");
+  const dia = m && m.dias ? m.dias[tab] : null;
+  return `<div class="today-panel mia">
+    <h3 class="pg-h3" style="margin-top:0;">🍽️ Menú de la semana con IA</h3>
+    <div class="af-muted">Con alimentos de tu zona (NEA) y tu plan: ${o.kcal} kcal · P ${o.p} g · C ${o.c} g · G ${o.g} g</div>
+    <div class="mia-lbl">¿Qué días hacés dieta? <small>(tocá para cambiar)</small></div>
+    <div class="mia-days">${MIA_DIAS.map(([k,l])=>`<button type="button" class="mia-d ${est[c.dias[k]][1]}" data-mia="dia" data-k="${k}">${l}<small>${est[c.dias[k]][0]}</small></button>`).join("")}</div>
+    <div class="mia-ley"><span><b class="full"></b>Dieta completa</span><span><b class="part"></b>Parcial (elegís comidas)</span><span><b class="free"></b>Libre</span></div>
+    ${parciales.map(([k,l])=>`<div class="mia-lbl">${l} · comidas con dieta</div><div class="mia-meals">${MIA_COMIDAS.map(([mk,ml])=>{ const on = (c.parcial[k]||[]).includes(mk); return `<button type="button" class="chip filter-chip ${on?"on":""}" data-mia="meal" data-k="${k}" data-m="${mk}">${on?"✓ ":""}${ml}</button>`; }).join("")}</div>`).join("")}
+    <div class="mia-lbl">Observaciones para la IA</div>
+    <textarea class="mia-obs" data-mia-obs="1" placeholder="Ej: no me gusta el pescado · almuerzo en el trabajo (llevo vianda) · nada de lácteos a la noche">${esc(c.obs||"")}</textarea>
+    <button type="button" class="btn btn-primary mia-go" data-mia="armar" ${MIA.busy?"disabled":""}>${MIA.busy==="semana"?'<span class="af-spin"></span> Armando tu semana…':(m?"✨ Armar un menú nuevo":"✨ Armar menú de la semana")}</button>
+    ${MIA.err ? `<div class="af-err">${esc(MIA.err)}</div>` : ""}
+    ${m && m.dias ? `<div class="mia-menu">
+      <h4>Tu menú · semana del ${fmtShort(m.semana)}</h4>
+      <div class="mia-tabs">${MIA_DIAS.map(([k,l])=>`<button type="button" class="${k===tab?"on":""} ${c.dias[k]==="free"||!m.dias[k]?"free":""}" data-mia="tab" data-k="${k}">${l}</button>`).join("")}</div>
+      ${dia ? `${(dia.comidas||[]).map(x=>`<div class="mia-meal"><b>${esc(x.c||"")}</b><span>${esc(x.t||"")}</span></div>`).join("")}
+        ${c.dias[tab]==="part" ? `<div class="af-muted" style="margin-top:6px;">El resto de las comidas de este día es libre.</div>` : ""}
+        ${dia.kcal ? `<div class="mia-tot"><span>≈ ${aliR(aliN(dia.kcal))} kcal</span><span>P ${aliR(aliN(dia.p))} · C ${aliR(aliN(dia.c))} · G ${aliR(aliN(dia.g))}</span></div>` : ""}
+        <div class="mia-acc"><button type="button" class="btn btn-sm" data-mia="otro" data-k="${tab}" ${MIA.busy?"disabled":""}>${MIA.busy===tab?'<span class="af-spin"></span> Cambiando…':"🔄 Cambiar este día"}</button>
+        ${(m.compras||[]).length ? `<button type="button" class="btn btn-sm" data-mia="compras">🛒 Lista de compras</button>` : ""}</div>`
+      : `<div class="mia-libre">${MIA_DIAS.find(d=>d[0]===tab)[1]}: <b>libre</b> 🍕 · si querés, anotá arriba qué comiste ese día y se suma a la semana.</div>`}
+      ${MIA.verCompras && (m.compras||[]).length ? `<div class="mia-compras"><b>🛒 Para la semana</b><ul>${m.compras.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
+        <button type="button" class="btn btn-sm btn-primary" data-mia="acompras">➕ Pasar a mi lista de Compras</button></div>` : ""}
+    </div>` : ""}
+  </div>`;
+}
+document.addEventListener("click", e=>{
+  const b = e.target.closest && e.target.closest("[data-mia]"); if(!b) return;
+  const a = b.dataset.mia, k = b.dataset.k, c = MIA.cfg;
+  const obs = document.querySelector("[data-mia-obs]"); if(obs) c.obs = obs.value;
+  if(a==="dia"){ const sig = { full:"part", part:"free", free:"full" }; c.dias[k] = sig[c.dias[k]||"full"]; if(c.dias[k]==="part" && !(c.parcial[k]||[]).length) c.parcial[k] = ["desayuno","almuerzo","merienda"]; miaGuardar(); return renderAlimentacion(); }
+  if(a==="meal"){ const l = new Set(c.parcial[k]||[]); l.has(b.dataset.m) ? l.delete(b.dataset.m) : l.add(b.dataset.m); c.parcial[k] = MIA_COMIDAS.map(x=>x[0]).filter(x=>l.has(x)); miaGuardar(); return renderAlimentacion(); }
+  if(a==="armar") return miaArmar();
+  if(a==="otro") return miaArmar(k);
+  if(a==="tab"){ MIA.tab = k; return renderAlimentacion(); }
+  if(a==="compras"){ MIA.verCompras = !MIA.verCompras; return renderAlimentacion(); }
+  if(a==="acompras"){ const n = rxAddCompras((MIA.menu&&MIA.menu.compras)||[], "Menú IA"); toast(n ? `🛒 ${n} cosas agregadas a Compras` : "Ya estaban todas en tu lista"); return; }
+  if(a==="mantener"){ MIA.menu = Object.assign({}, MIA.menu, { semana: miaLunes() }); MIA.preguntado = miaLunes(); miaGuardar(); closeModal(); toast("🔁 Seguís con el mismo menú esta semana"); if(state.view==="alimentacion") renderAlimentacion(); return; }
+  if(a==="nuevo"){ MIA.preguntado = miaLunes(); miaGuardar(); closeModal(); state.view = "alimentacion"; RX.sub = "registro"; render(); setTimeout(()=>miaArmar(), 300); return; }
+});
+document.addEventListener("input", e=>{ const t = e.target; if(t && t.dataset && t.dataset.miaObs){ MIA.cfg.obs = t.value; clearTimeout(t._mt); t._mt = setTimeout(miaGuardar, 800); } });
+// Lunes (o la primera vez que abrís en una semana nueva): ¿mantener el menú o armar uno nuevo?
+function miaPreguntar(){
+  const lun = miaLunes();
+  if(!MIA.menu || !MIA.menu.dias || MIA.menu.semana >= lun || MIA.preguntado === lun) return;
+  if(document.querySelector("#overlay.open")) return;
+  openModal(`<div class="modal-head"><div><h2>📅 Arrancó una semana nueva</h2><div style="color:var(--ink-2);font-size:.85rem;">¿Qué hacemos con tu menú?</div></div></div>
+    <div class="mia-two"><button type="button" class="btn" data-mia="mantener">🔁 Mantener el menú de la semana pasada</button>
+    <button type="button" class="btn btn-primary" data-mia="nuevo">✨ Armar un menú nuevo</button></div>`);
+}
+(function miaInit(){
+  try{ const v = JSON.parse(localStorage.getItem("entrenador-menu-ia")||"null"); if(v){ if(v.cfg) MIA.cfg = Object.assign(MIA.cfg, v.cfg); MIA.menu = v.menu||null; MIA.preguntado = v.preguntado||""; } }catch(_){}
+  let tries = 0;
+  const w = setInterval(()=>{ tries++;
+    if(db){ clearInterval(w);
+      db.doc("alimentacion_cfg/menuIA").onSnapshot(s=>{ const v = s && s.exists && s.data(); if(v){ if(v.cfg) MIA.cfg = Object.assign({}, MIA.cfg, v.cfg, { dias:Object.assign({}, MIA.cfg.dias, (v.cfg||{}).dias), parcial:Object.assign({}, MIA.cfg.parcial, (v.cfg||{}).parcial) }); MIA.menu = v.menu||null; MIA.preguntado = v.preguntado||"";
+        if(state.view==="alimentacion" && RX.sub==="registro" && !MIA.busy && !(document.activeElement && document.activeElement.dataset && document.activeElement.dataset.miaObs)) renderAlimentacion(); }
+        setTimeout(miaPreguntar, 4000); }, ()=>{});
+    }
+    else if(tries>(window.__STANDALONE__?1e9:40)) clearInterval(w);
+  }, 500);
+  document.addEventListener("visibilitychange", ()=>{ if(document.visibilityState==="visible") setTimeout(miaPreguntar, 3000); });
+})();
 
 /* ======================= 📦 CICLOS DE ALIMENTACIÓN =======================
    Cada uno cierra el ciclo cuando quiere (botón en Mi meta). Al cerrar:
