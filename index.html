@@ -1410,7 +1410,7 @@ const BUILTIN_EXERCISES = [
  {id:"press_militar",n:"Press militar",cat:"Hombros",mus:["hombros"],mus2:["triceps"],eq:"Barra",pat:"press",cues:["Core firme, sin arquear la zona lumbar","Barra sube en línea recta por delante de la cara"]},
  {id:"elevacion_lateral",n:"Elevación lateral",cat:"Hombros",mus:["hombros"],mus2:[],eq:"Mancuernas",pat:"press",cues:["Subir hasta la altura del hombro, no más","Codos con ligera flexión, evitar el impulso"]},
  {id:"elevacion_frontal",n:"Elevación frontal",cat:"Hombros",mus:["hombros"],mus2:[],eq:"Mancuernas",pat:"press",cues:["Subir al frente hasta la altura del hombro","Evitar balancear el torso para tomar impulso"]},
- {id:"remo_menton",n:"Remo al mentón",cat:"Hombros",mus:["hombros"],mus2:["biceps"],eq:"Barra",pat:"row",cues:["Codos guían el movimiento, por encima de las manos","Subir hasta la altura del pecho, sin forzar el hombro"]},
+ {id:"remo_menton",n:"Remo al mentón con barra W",cat:"Hombros",mus:["hombros"],mus2:["biceps"],eq:"Barra",pat:"row",cues:["Codos guían el movimiento, por encima de las manos","Subir hasta la altura del pecho, sin forzar el hombro"]},
  {id:"trapecio_encogimientos",n:"Trapecio (encogimientos)",cat:"Hombros",mus:["hombros"],mus2:[],eq:"Mancuernas",pat:"press",cues:["Subir los hombros directo hacia arriba, sin rotar","Pausa breve arriba, bajada controlada"]},
  {id:"press_hombro_unilateral_suelo",n:"Press de hombro unilateral en el suelo",cat:"Hombros",mus:["hombros"],mus2:["triceps"],eq:"Barra",pat:"press",cues:["Un brazo por vez, espalda apoyada en el piso","Codo se frena al llegar al piso, sin rebotar"]},
  {id:"facepull_polea",n:"Face pull en polea con soga",cat:"Hombros",mus:["hombros"],mus2:[],eq:"Máquina",pat:"row",cues:["Tirar hacia la cara, codos altos","Apretar los omóplatos al final del recorrido"]},
@@ -1508,6 +1508,21 @@ const PATTERN_LABEL = { push:"Empuje", pull:"Tracción", squat:"Sentadilla", hin
 const EX_PHOTO = new Set(["custom_f5861d15-8ddc-45d9-99b2-8bf61e817a49","custom_73a02213-42d8-4472-aa79-6950b8c16759","custom_3c362c5b-d84a-484f-809c-b43549b66c8f","custom_c0f4dad2-e73e-4a41-9e83-08f86d9791ca","custom_93222666-633f-4a25-ade8-7c5111dbd2f3","custom_e0817d8c-79db-41fb-9793-d256c33f2573","custom_02a3762f-dd45-4dac-8bd2-9ae4ae1aa50f","custom_24710b00-613d-486e-b6f1-fb859779f8f8","custom_25d575fb-3256-4c8a-87f0-1acd4982ba2a","custom_37fc84ea-20a9-45cb-9f0f-9c8395ba8db9","custom_44bf03e4-dec7-4d37-ba35-45ba0ee4831d","custom_db11ee42-4214-4778-9017-126c3524dfee","abdominales_maquina", "abduccion_aduccion_maquina", "apertura_inclinada_mancuernas", "bicicleta_fija", "buenos_dias", "cinta_caminata_trote", "cruce_polea", "crunch_abdominal", "crunch_polea_alta", "curl_21", "curl_banco_scott", "curl_banda_elastica", "curl_barra_cerrado", "curl_barra_prono", "curl_biceps_barra_manc", "curl_concentrado", "curl_femoral_sentado", "curl_inverso_barra", "curl_martillo", "curl_muneca_barra", "curl_muneca_inverso", "curl_polea_baja", "dominadas", "elevacion_frontal", "elevacion_lateral", "elevacion_lateral_maquina", "elevacion_lateral_polea", "elevacion_piernas_colgado", "elevacion_rodillas_paralelas", "eliptico", "escalador", "estocada_localizada", "extension_biceps_bayesian", "extension_cuadriceps_maquina", "extension_triceps_polea_cuerda", "extension_triceps_polea_unilateral", "facepull_polea", "femoral_camilla", "femoral_hip_thrust", "flexiones_lastradas", "fondos_banco", "fondos_maquina", "fondos_o_flexiones", "gemelos", "gemelos_prensa", "gemelos_sentado", "giro_ruso", "hack_cuadriceps", "hip_thrust_barra", "jalon_pecho", "jalon_tras_nuca", "pajaro_posterior_mancuernas", "paseo_granjero", "patada_gluteo_polea", "patada_triceps_mancuerna", "pec_deck_contractora", "peso_muerto", "peso_muerto_rumano", "plancha_abdominal", "plancha_lateral", "prensa_piernas", "prensa_una_pierna", "press_arnold", "press_banca_mancuernas", "press_banca_plano", "press_cerrado_banca", "press_declinado", "press_frances_barra", "press_hombro_unilateral_suelo", "press_inclinado_mancuernas", "press_inclinado_maquina", "press_militar", "press_militar_mancuernas", "press_plano_smith", "puente_gluteo_una_pierna", "puente_gluteos", "pullover_polea", "remo_barra", "remo_en_t", "remo_hack_neutro", "remo_hack_prono", "remo_invertido", "remo_mancuerna_un_brazo", "remo_maquina_sentado", "remo_menton", "remo_polea_baja_barra", "remoergometro", "rueda_abdominal", "salto_soga", "sentadilla_bulgara", "sentadilla_frontal", "sentadilla_libre_mancuernas", "sentadilla_smith", "sentadilla_sumo", "step_up_cajon", "trapecio_encogimientos", "triceps_tras_nuca_mancuerna", "triceps_tras_nuca_polea_soga", "zancada_caminando"]);
 // Video propio para ejercicios puntuales (recorte de un video que pasó Martin; crédito al autor).
 const EX_VIDEO = {
+  "remo_menton": {
+    credit: "Video: @entrenadoralfredodorame (Instagram) · recortado a la vista de frente",
+    frames: [
+      {t:"1 · Abajo", c:"Barra W pegada a los muslos, agarre por encima y algo más cerrado que los hombros."},
+      {t:"2 · Subida", c:"Subí llevando los codos hacia afuera y arriba; la barra va pegada al cuerpo."},
+      {t:"3 · Arriba", c:"Codos a la altura de los hombros (un poco más arriba que las manos). Pausa y bajá lento."},
+    ],
+    steps: [
+      "Barra W con agarre por encima (palmas hacia el cuerpo), las manos un poco más cerradas que el ancho de los hombros.",
+      "Parado derecho, abdomen firme, la barra apoyada en los muslos con los brazos estirados.",
+      "Subí la barra pegada al cuerpo llevando los CODOS hacia afuera y arriba: los codos siempre van más altos que las manos.",
+      "Llegá hasta que los codos queden a la altura de los hombros (barra a la altura del pecho). No hace falta subir hasta el mentón.",
+      "Pausa corta arriba y bajá lento (2 segundos). Sin balancear el cuerpo; si molesta el hombro, abrí un poco más el agarre y subí menos.",
+    ],
+  },
   "custom_0e0382dc-a212-472a-af85-534d8b030d4d": {
     credit: "Video que pasó Martín · recortado a la vista de frente",
     frames: [
@@ -3102,7 +3117,7 @@ function exerciseOptionsHtml(selectedId){
   const sel = selectedId ? exerciseById(selectedId) : null;
   const groups = CATS.map(cat=>{
     if(CAT_OCULTAS.includes(cat) && !(sel && sel.cat===cat)) return "";
-    const opts = allExercises().filter(e=>e.cat===cat).map(e=>`<option value="${e.id}" ${e.id===selectedId?"selected":""}>${e.n}</option>`).join("");
+    const opts = allExercises().filter(e=>e.cat===cat).sort((a,b)=> a.n.localeCompare(b.n, "es", { sensitivity:"base" })).map(e=>`<option value="${e.id}" ${e.id===selectedId?"selected":""}>${e.n}</option>`).join("");
     return opts ? `<optgroup label="${CAT_MARCA[cat]||""} ${cat.toUpperCase()} ━━━━━━━━">${opts}</optgroup>` : "";
   }).join("");
   return (selectedId ? "" : `<option value="" selected>— Elegí el ejercicio —</option>`) + groups + `<option value="__manual__">➕ Agregar a mano</option>`;
@@ -3177,7 +3192,7 @@ function renderEjercicios(){
     if(exFilterCat!=="Todos" && e.cat!==exFilterCat) return false;
     if(exFilterMus && !(e.mus.includes(exFilterMus) || (e.mus2||[]).includes(exFilterMus))) return false;
     return true;
-  });
+  }).sort((a,b)=> (CATS.indexOf(a.cat) - CATS.indexOf(b.cat)) || a.n.localeCompare(b.n, "es", { sensitivity:"base" }));
 
   const cards = list.map(e=>{
     const sub = [e.cat, e.eq].filter(Boolean).join(" · ");
@@ -3583,8 +3598,8 @@ function render(){
   else if(state.view==="guardar") renderGuardar();
 }
 /* ---- Guía fija: cómo subir una actualización a GitHub (para tenerla siempre a mano) ---- */
-const APP_VERSION = "v32";
-const APP_BUILD = "2026-11-30a";   // cambia en cada versión publicada: la app avisa cuando hay una nueva
+const APP_VERSION = "v33";
+const APP_BUILD = "2026-11-30b";   // cambia en cada versión publicada: la app avisa cuando hay una nueva
 const GUIA_PASOS = [
   { t:"Descargar", d:["Tocá el .zip que te pasa Claude","Queda en <b>Descargas</b>"] },
   { t:"Descomprimir", d:["Clic derecho en el zip → <b>Extraer todo</b> → <b>Extraer</b>","Se abre una carpeta con <code>index.html</code>, <code>sw.js</code> y <code>vid</code>"] },
