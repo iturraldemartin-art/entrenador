@@ -3599,8 +3599,8 @@ function render(){
   else if(state.view==="guardar") renderGuardar();
 }
 /* ---- Guía fija: cómo subir una actualización a GitHub (para tenerla siempre a mano) ---- */
-const APP_VERSION = "v34";
-const APP_BUILD = "2026-11-30c";   // cambia en cada versión publicada: la app avisa cuando hay una nueva
+const APP_VERSION = "v35";
+const APP_BUILD = "2026-11-30d";   // cambia en cada versión publicada: la app avisa cuando hay una nueva
 const GUIA_PASOS = [
   { t:"Descargar", d:["Tocá el .zip que te pasa Claude","Queda en <b>Descargas</b>"] },
   { t:"Descomprimir", d:["Clic derecho en el zip → <b>Extraer todo</b> → <b>Extraer</b>","Se abre una carpeta con <code>index.html</code>, <code>sw.js</code> y <code>vid</code>"] },
@@ -5207,7 +5207,7 @@ function aliRenderRegistro(el){
       <div class="af-side">
         ${aliPesoBox(d)}
         <div class="ali-box"><label>Agua · ${Number(r.agua)||0}/${aliN(cfg.agua)||8} vasos</label><div class="ali-agua"><button type="button" data-ali="agua-" aria-label="Un vaso menos">−</button><b>${Number(r.agua)||0}</b><button type="button" data-ali="agua+" aria-label="Un vaso más">+</button></div></div>
-        ${aliTrendBox(d)}
+        ${aliTiempoBox(d)}
       </div>
     </div>
     ${aliUI.cfgOpen ? aliCfgPanel() : ""}
@@ -5387,6 +5387,27 @@ function aliPesoBox(d){
     <div class="af-peso-foot">${p?`pesaje ${p.d===todayStr()?"de hoy":fmtShort(p.d)}`:"sin pesajes"}${dif?` · ${dif>0?"faltan "+String(dif).replace(".",",")+" kg":"sobran "+String(-dif).replace(".",",")+" kg"}`:dif===0?" · ¡en el objetivo!":""}</div>
     ${aliUI.pesar?`<div class="af-pesar"><input type="number" inputmode="decimal" step="0.1" id="af-peso-in" placeholder="kg" value="${p&&p.d===d?p.kg:""}"><button class="btn btn-sm btn-primary" data-ali="pesoOk">✓</button><button class="btn btn-sm btn-ghost" data-ali="pesar">✕</button></div>`
       :`<button class="btn btn-sm af-pesar-btn" data-ali="pesar">⚖️ Registrar pesaje</button>`}
+  </div>`;
+}
+/* Tiempo para lograr el objetivo de peso: mínimo y máximo en semanas, con un ritmo sano.
+   Bajar: entre 1% (rápido, máx 1 kg) y 0,5% del peso por semana · Subir: entre 0,35 y 0,15 kg por semana.
+   La recomendada es la misma del plan (mtPlan). */
+function aliTiempoBox(d){
+  const p = aliPesoAl(d), obj = aliN(aliCfg.pesoObj);
+  if(!p || !obj) return `<div class="ali-box af-trend"><label>Tiempo para el objetivo</label><div class="af-trend-sym">·</div><div class="af-peso-foot">Registrá tu pesaje y definí tu peso objetivo y te digo en cuántas semanas llegás.</div></div>`;
+  const dif = p.kg - obj;
+  if(Math.abs(dif) < 0.5) return `<div class="ali-box af-trend"><label>Tiempo para el objetivo</label><div class="af-trend-sym" style="color:var(--good)">✓ <span>¡Llegaste!</span></div><div class="af-peso-foot">Estás en tu peso objetivo: ahora toca mantener.</div></div>`;
+  const baja = dif > 0, kg = Math.abs(dif);
+  const rMax = baja ? Math.min(1, p.kg*0.01) : 0.35, rMin = baja ? p.kg*0.005 : 0.15;
+  const sMin = Math.max(1, Math.ceil(kg / rMax)), sMax = Math.max(sMin, Math.ceil(kg / rMin));
+  let rec = null; try{ const P = mtPlan(); if(P && !P.falta && P.semanas) rec = { sem: Math.round(P.semanas), fecha: P.fecha, ritmo: P.ritmo }; }catch(_){}
+  const f = n=>{ const x = new Date(); x.setDate(x.getDate()+n*7); return x.toLocaleDateString("es-AR",{ month:"short", year:"numeric" }); };
+  return `<div class="ali-box af-trend af-tiempo"><label>Tiempo para el objetivo</label>
+    <div class="af-trend-sym" style="color:var(--accent)">${sMin}–${sMax} <span>semanas</span></div>
+    <div class="af-peso-foot">${baja?"Bajar":"Subir"} <b>${String(Math.round(kg*10)/10).replace(".",",")} kg</b> · rápido ${sMin} sem (≈ ${f(sMin)}) · tranquilo ${sMax} sem (≈ ${f(sMax)})</div>
+    ${rec ? `<div class="af-trend-kg" style="color:var(--good);margin-top:4px;">Recomendado: ${rec.sem} semanas</div><div class="af-peso-foot">${String(Math.round(rec.ritmo*10)/10).replace(".",",")} kg por semana → ≈ ${rec.fecha.toLocaleDateString("es-AR",{ month:"long", year:"numeric" })}</div>` : ""}
+    <details class="af-trend-det"><summary>¿Cómo se calcula?</summary>
+      <p>${baja ? "Bajar entre el 0,5% y el 1% del peso por semana (máximo 1 kg) es lo sano: más rápido se pierde músculo." : "Subir entre 0,15 y 0,35 kg por semana para que sea músculo y no grasa."} La recomendada sale de tu plan de comidas y entreno.</p></details>
   </div>`;
 }
 function aliTrendBox(d){
@@ -6490,24 +6511,19 @@ function rxMeta(el){
       <span class="af-muted">Con tus últimos 14 días: ${s.diasCargados} días con comidas cargadas · ${s.entDias} entrenos</span></div>
     ${P.falta ? `<div class="empty">Para armar tu plan necesito tu <b>peso actual</b> (Registrar pesaje) y tu <b>peso objetivo</b>.</div>` : `
     <div class="mt-plan">
-      <section><h4>1 · 🎯 Meta</h4><ul>
-        ${mtLi(null, P.quiere===0 ? `Estás en tu peso objetivo (${n1(P.obj)} kg): el plan es <b>mantener</b>.` : `De <b>${n1(P.p.kg)}</b> a <b>${n1(P.obj)} kg</b>: ${P.quiere<0?"bajar":"subir"} ${n1(Math.abs(P.dif))} kg.`)}
-        ${P.quiere!==0 ? mtLi(null, `Ritmo sano recomendado: <b>${n1(P.ritmo)} kg por semana</b> → llegás ≈ <b>${P.fecha.toLocaleDateString("es-AR",{month:"long",year:"numeric"})}</b> (${Math.round(P.semanas)} semanas).`) : ""}
-        ${P.t ? mtLi(P.quiere===0 ? Math.abs(P.t.kgSem)<0.15 : Math.sign(P.t.kgSem)===P.quiere && Math.abs(P.t.kgSem)<=P.ritmo*1.5, `Hoy vas a <b>${(P.t.kgSem>0?"+":"")+P.t.kgSem.toFixed(2).replace(".",",")} kg/semana</b>${P.quiere!==0 && Math.sign(P.t.kgSem)===P.quiere && Math.abs(P.t.kgSem)>P.ritmo*1.5 ? ": más rápido de lo recomendado, cuidá no perder músculo" : ""}.`) : mtLi(false, "Todavía no hay datos de comidas para ver tu tendencia.")}
-      </ul></section>
-      <section><h4>2 · 🍽️ Alimentación</h4><ul>
+      <section><h4>1 · 🍽️ Alimentación</h4><ul>
         ${mtLi(null, `Objetivo diario sugerido: <b>${P.kcal} kcal</b> · P ${P.prot} g · C ${P.carb} g · G ${P.gras} g.`)}
         ${s.diasCargados ? mtLi(Math.abs(s.kcal-P.kcal) < 200, `Venís comiendo ≈ <b>${aliR(s.kcal)} kcal</b>${s.kcal>P.kcal+200?` (${aliR(s.kcal-P.kcal)} de más: recortá harinas o porciones de la cena)`:s.kcal<P.kcal-200?` (${aliR(P.kcal-s.kcal)} de menos: no te quedes corto, perdés músculo)`:""}.`) : ""}
         ${s.diasCargados ? mtLi(s.p >= P.prot*0.85, `Proteína promedio <b>${aliR(s.p)} g</b>${s.p < P.prot*0.85 ? ` → sumá ${aliR(P.prot-s.p)} g (ej: 200 g de pollo, 4 claras o un yogur con whey)` : ""}.`) : ""}
         ${mtLi(s.diasCargados>=10, `Cargaste comidas ${s.diasCargados} de 14 días${s.diasCargados<10?": cuanto más cargues, más exacto el plan":""}.`)}
       </ul>
       <button class="btn btn-sm" data-mt="usar">✓ Usar estos objetivos</button></section>
-      <section><h4>3 · 🏋️ Entrenamiento</h4><ul>
+      <section><h4>2 · 🏋️ Entrenamiento</h4><ul>
         ${mtLi(s.entDias>=8, `Entrenaste <b>${s.entDias} de 14 días</b>${s.entDias?` · ${Math.round(s.entMin)} min promedio`:""} (tu plan es lunes a viernes).`)}
         ${P.quiere<0 ? mtLi(null, "Sumá <b>20-30 min de cinta o caminata</b> al final de 3 sesiones por semana: ayuda a bajar sin tocar tu rutina.") : P.quiere>0 ? mtLi(null, "Priorizá los básicos pesados y no sumes cardio largo: necesitás el excedente para crecer.") : mtLi(null, "Mantené la rutina y el cardio que venís haciendo.")}
         ${mtLi(null, "Tus reglas de entrenamiento y el ciclo de fases no se tocan: el plan se adapta a ellos.")}
       </ul></section>
-      <section><h4>4 · 💧 Hábitos</h4><ul>
+      <section><h4>3 · 💧 Hábitos</h4><ul>
         ${mtLi(s.agua >= aliN(aliCfg.agua||8)*0.8, `Agua: ${s.agua?n1(s.agua)+" vasos por día":"sin registro"} (meta ${aliN(aliCfg.agua||8)}).${P.p ? ` Con tu peso, apuntá a ≈ ${n1(P.p.kg*0.035)} litros.` : ""}`)}
         ${mtLi(s.pesajes>=3, `Pesajes en el último mes: <b>${s.pesajes}</b> (ideal: 1 por semana, el lunes en ayunas).`)}
         ${mtLi(null, "Dormí 7-8 horas: dormir poco aumenta el hambre y frena la recuperación.")}
