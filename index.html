@@ -3599,8 +3599,8 @@ function render(){
   else if(state.view==="guardar") renderGuardar();
 }
 /* ---- Guía fija: cómo subir una actualización a GitHub (para tenerla siempre a mano) ---- */
-const APP_VERSION = "v35";
-const APP_BUILD = "2026-11-30d";   // cambia en cada versión publicada: la app avisa cuando hay una nueva
+const APP_VERSION = "v36";
+const APP_BUILD = "2026-11-30e";   // cambia en cada versión publicada: la app avisa cuando hay una nueva
 const GUIA_PASOS = [
   { t:"Descargar", d:["Tocá el .zip que te pasa Claude","Queda en <b>Descargas</b>"] },
   { t:"Descomprimir", d:["Clic derecho en el zip → <b>Extraer todo</b> → <b>Extraer</b>","Se abre una carpeta con <code>index.html</code>, <code>sw.js</code> y <code>vid</code>"] },
@@ -6488,7 +6488,7 @@ function rxMeta(el){
       ${aliPesoBox(hoy)}
       <div class="field" style="margin-top:12px;"><label>Peso objetivo (kg)</label>
         <input type="number" step="0.5" data-alic="pesoObj" value="${aliEsc(aliCfg.pesoObj)}" placeholder="¿A cuánto querés llegar?"></div>
-      ${aliTrendBox(hoy)}
+      ${aliTiempoBox(hoy)}
     </div>
     <div class="today-panel mt-card">
       <h3 class="pg-h3" style="margin-top:0;">🔔 Recordatorio de pesaje · lunes de ${mesNombre}</h3>
