@@ -248,6 +248,7 @@
   .circ-sum{ display:flex; align-items:center; gap:6px; margin-top:8px; background:#1b2128; border:1px dashed #7f97ad; border-radius:8px; padding:7px 9px; font-size:.8rem; }
   .circ-sum .cbt{ background:var(--accent); color:#1a0f00; font-weight:800; font-size:.68rem; border-radius:4px; padding:2px 5px; }
   .day-ex-head{ display:flex; align-items:center; gap:10px; margin-bottom:10px; }
+  @media (max-width:560px){ .day-ex-head{ flex-wrap:wrap; row-gap:6px; } .day-ex-head .day-ex-name-wrap{ flex:1 1 calc(100% - 90px); } .day-ex-head .circ-btn{ margin-left:auto; } }
   .day-ex-thumb{ width:38px; height:38px; flex:none; background:var(--surface-2); border-radius:6px; }
   .day-ex-thumb svg{ width:100%; height:100%; display:block; }
   .day-ex-name{ font-family:"Rajdhani",sans-serif; font-weight:700; font-size:1.05rem; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
@@ -3598,8 +3599,8 @@ function render(){
   else if(state.view==="guardar") renderGuardar();
 }
 /* ---- Guía fija: cómo subir una actualización a GitHub (para tenerla siempre a mano) ---- */
-const APP_VERSION = "v33";
-const APP_BUILD = "2026-11-30b";   // cambia en cada versión publicada: la app avisa cuando hay una nueva
+const APP_VERSION = "v34";
+const APP_BUILD = "2026-11-30c";   // cambia en cada versión publicada: la app avisa cuando hay una nueva
 const GUIA_PASOS = [
   { t:"Descargar", d:["Tocá el .zip que te pasa Claude","Queda en <b>Descargas</b>"] },
   { t:"Descomprimir", d:["Clic derecho en el zip → <b>Extraer todo</b> → <b>Extraer</b>","Se abre una carpeta con <code>index.html</code>, <code>sw.js</code> y <code>vid</code>"] },
