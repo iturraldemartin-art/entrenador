@@ -213,6 +213,24 @@
   /* ---------- Hoy: tarjeta de ejercicio (4 cuadros: ejercicio / series / repeticiones / kilos) ---------- */
   .day-ex-card{ background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:12px; margin-bottom:10px; }
   /* ---------- Circuito: varios ejercicios seguidos dentro de una tarjeta ---------- */
+  .act-head{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+  .act-btn{ border:0; border-radius:10px; padding:8px 14px; font-weight:800; font-size:.95rem; cursor:pointer; color:#1a0f00; background:linear-gradient(135deg,#ff7a29,#ffb020); box-shadow:0 0 0 3px rgba(255,122,41,.18); }
+  .act-mus{ display:flex; gap:5px; flex-wrap:wrap; margin:6px 0 4px; }
+  .act-mus span{ border:1px solid var(--accent); color:var(--accent); border-radius:20px; font-size:.74rem; padding:2px 10px; font-weight:600; }
+  .act-tip{ background:var(--surface-2); border-radius:8px; padding:9px 11px; font-size:.84rem; margin:4px 0 6px; }
+  .act-ej{ display:grid; grid-template-columns:110px 1fr auto; gap:12px; align-items:center; background:var(--surface-2); border-radius:12px; padding:8px; margin-top:8px; }
+  .act-vid{ position:relative; width:110px; height:110px; border:0; padding:0; border-radius:10px; overflow:hidden; background:#fff; cursor:pointer; }
+  .act-vid img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  .act-vid img.b{ animation:actfr 1.6s steps(1) infinite; }
+  @keyframes actfr{ 0%{ opacity:0; } 50%{ opacity:1; } }
+  .act-vid i{ position:absolute; right:5px; bottom:5px; background:rgba(0,0,0,.6); color:#fff; font-style:normal; font-size:.7rem; border-radius:10px; padding:1px 7px; }
+  .act-ej.big{ grid-template-columns:1fr auto; } .act-ej.big .act-vid{ grid-column:1/-1; width:100%; height:auto; aspect-ratio:4/3; }
+  .act-t b{ display:block; font-family:"Rajdhani",sans-serif; font-size:1.12rem; line-height:1.15; }
+  .act-t small{ display:block; font-size:.8rem; color:var(--ink-2); margin-top:3px; line-height:1.35; }
+  .act-dose{ text-align:center; border:1.5px solid var(--accent); border-radius:10px; padding:7px 9px; font-family:"IBM Plex Mono",monospace; font-size:1.15rem; font-weight:600; color:var(--accent); }
+  .act-dose small{ display:block; font-family:"IBM Plex Sans",sans-serif; font-size:.58rem; color:var(--ink-2); font-weight:500; }
+  .act-ok{ text-align:center; margin-top:12px; padding:11px; border-radius:10px; background:rgba(111,191,122,.2); color:var(--good); font-weight:800; }
+  @media (max-width:560px){ .act-ej{ grid-template-columns:92px 1fr auto; gap:9px; } .act-vid{ width:92px; height:92px; } }
   .circ-btn{ font-weight:700; white-space:nowrap; border:1px dashed var(--ink-2); font-size:.74rem; padding:4px 7px; }
   .circ-btn b{ color:var(--accent); font-size:1.05em; }
   @media (max-width:560px){ .circ-btn .circ-lbl{ display:none; } .circ-btn{ padding:4px 5px; } }
@@ -3625,8 +3643,8 @@ function render(){
   else if(state.view==="guardar") renderGuardar();
 }
 /* ---- Guía fija: cómo subir una actualización a GitHub (para tenerla siempre a mano) ---- */
-const APP_VERSION = "v37";
-const APP_BUILD = "2026-12-01a";   // cambia en cada versión publicada: la app avisa cuando hay una nueva
+const APP_VERSION = "v38";
+const APP_BUILD = "2026-12-01b";   // cambia en cada versión publicada: la app avisa cuando hay una nueva
 const GUIA_PASOS = [
   { t:"Descargar", d:["Tocá el .zip que te pasa Claude","Queda en <b>Descargas</b>"] },
   { t:"Descomprimir", d:["Clic derecho en el zip → <b>Extraer todo</b> → <b>Extraer</b>","Se abre una carpeta con <code>index.html</code>, <code>sw.js</code> y <code>vid</code>"] },
@@ -3998,7 +4016,7 @@ function dayEditorBody(d){
 
   return `
     <div class="today-panel-head">
-      <div><h2>Entreno del día</h2></div>
+      <div class="act-head"><h2>Entreno del día</h2><button type="button" class="act-btn" data-act="abrir">⚡ Activación</button></div>
     </div>
     ${PLAN_CORRIDO[d.dateStr] ? `<div class="rules-note" style="border-left-color:#1E88E5;">🔁 <b>Semana corrida:</b> hoy toca la rutina del <b>${DOW_LABEL[PLAN_CORRIDO[d.dateStr]].toLowerCase()}</b>. Cambio solo por esta vez; después sigue la rutina normal.</div>` : ""}
     <div class="rules-note"><b>Regla de siempre:</b> movilidad de zona y calentamiento antes de empezar.</div>
@@ -7881,6 +7899,89 @@ document.addEventListener("change", e=>{
   syncDayDraftFromDom();
   if(f==="exerciseId" && it.exerciseId && !it.peso){ try{ const last = lastSessionFor(it.exerciseId, dayDraft.dateStr); if(last && last.peso) it.peso = String(last.peso); }catch(_){} }
   circCommit(en);
+});
+/* ======================= ⚡ ACTIVACIÓN =======================
+   Botón al lado de "Entreno del día". Arma 5 ejercicios de activación (en un solo lugar: piso,
+   colchoneta o banda elástica) según los músculos que trabajás ESE día: suma los músculos de los
+   ejercicios cargados (principal x2, secundario x1) y elige de un banco por músculo. Si cambiás la
+   rutina, cambia sola. Cada uno: 2 series × 10 reps. Imágenes: Free Exercise DB (dominio público),
+   publicadas en vid/act_<id>-0/1.webp, animadas en loop; tocá para agrandar o pausar. */
+const ACT_EJ = {
+  Incline_Push_Up:            { f:"Incline_Push-Up", n:"Flexiones inclinadas", c:"Manos en un banco o la pared, cuerpo recto, bajá el pecho lento.", m:["pecho","triceps"] },
+  Cross_Over_Bands:           { f:"Cross_Over_-_With_Bands", n:"Cruce de brazos con banda", c:"Banda detrás de la espalda, juntá las manos adelante del pecho.", m:["pecho","hombros"] },
+  Arm_Circles:                { f:"Arm_Circles", n:"Círculos de brazos", c:"Brazos estirados a los costados, círculos chicos que van creciendo.", m:["hombros","pecho"] },
+  Band_Pull_Apart:            { f:"Band_Pull_Apart", n:"Separación de banda", c:"Brazos estirados al frente, abrí la banda hasta el pecho juntando omóplatos.", m:["espalda","hombros"] },
+  Cat_Stretch:                { f:"Cat_Stretch", n:"Gato-camello", c:"En cuatro patas, arqueá y redondeá la espalda despacio.", m:["espalda","abdominales"] },
+  Superman:                   { f:"Superman", n:"Superman", c:"Boca abajo, levantá brazos y piernas 1 segundo y bajá.", m:["espalda","gluteos"] },
+  Back_Flyes_Bands:           { f:"Back_Flyes_-_With_Bands", n:"Pájaro con banda", c:"Inclinado, abrí los brazos hacia atrás apretando la espalda.", m:["espalda","hombros"] },
+  External_Rotation_Band:     { f:"External_Rotation_with_Band", n:"Rotación externa con banda", c:"Codo pegado al cuerpo a 90°, llevá la mano hacia afuera.", m:["hombros"] },
+  Upright_Row_Bands:          { f:"Upright_Row_-_With_Bands", n:"Remo al mentón con banda", c:"Pisá la banda y subí los codos hasta el pecho, suave.", m:["hombros","espalda"] },
+  Shoulder_Circles:           { f:"Shoulder_Circles", n:"Círculos de hombros", c:"Subí los hombros a las orejas y giralos hacia atrás.", m:["hombros","espalda"] },
+  Curl_Banda:                 { k:"curl_banda_elastica", n:"Curl con banda", c:"Pisá la banda, codos pegados, subí sin balancear.", m:["biceps","antebrazos"] },
+  Wrist_Circles:              { f:"Wrist_Circles", n:"Círculos de muñeca", c:"Manos entrelazadas, girá las muñecas para los dos lados.", m:["antebrazos","biceps"] },
+  Overhead_Triceps_Band:      { f:"Speed_Band_Overhead_Triceps", n:"Tríceps con banda sobre la cabeza", c:"Codos arriba y quietos, estirá los brazos hacia el techo.", m:["triceps"] },
+  Band_Skull_Crusher:         { f:"Band_Skull_Crusher", n:"Rompecráneos con banda", c:"Acostado, codos fijos apuntando arriba, estirá y volvé lento.", m:["triceps"] },
+  Incline_Push_Up_Close:      { f:"Incline_Push-Up_Close-Grip", n:"Flexiones inclinadas cerradas", c:"Manos juntas en un banco, codos pegados al cuerpo.", m:["triceps","pecho"] },
+  Dead_Bug:                   { f:"Dead_Bug", n:"Bicho muerto (dead bug)", c:"Boca arriba, estirá brazo y pierna contraria sin despegar la espalda.", m:["abdominales"] },
+  Plank:                      { f:"Plank", n:"Plancha", c:"Antebrazos y puntas de pie, cuerpo recto (10 = 10 segundos).", m:["abdominales","hombros"] },
+  Bodyweight_Squat:           { f:"Bodyweight_Squat", n:"Sentadilla sin peso", c:"Bajá lento, rodillas hacia afuera, talones apoyados.", m:["cuadriceps","gluteos"] },
+  Walking_Lunge:              { f:"Bodyweight_Walking_Lunge", n:"Zancada sin peso", c:"Paso largo, bajá la rodilla de atrás cerca del piso y subí.", m:["cuadriceps","gluteos","isquios"] },
+  Band_Good_Morning:          { f:"Band_Good_Morning", n:"Buenos días con banda", c:"Banda bajo los pies y en la nuca, cadera atrás con espalda recta.", m:["isquios","gluteos"] },
+  Inchworm:                   { f:"Inchworm", n:"Gusano (inchworm)", c:"Inclinate, caminá con las manos hasta plancha y volvé.", m:["isquios","abdominales","hombros"] },
+  Worlds_Greatest_Stretch:    { f:"Worlds_Greatest_Stretch", n:"Estocada con estiramiento", c:"Zancada profunda, codo al piso y girá el torso hacia arriba.", m:["isquios","cuadriceps","gluteos"] },
+  Glute_Bridge:               { f:"Butt_Lift_Bridge", n:"Puente de glúteo", c:"Boca arriba, subí la cadera apretando glúteos 1 segundo.", m:["gluteos","isquios"] },
+  Single_Leg_Bridge:          { f:"Single_Leg_Glute_Bridge", n:"Puente a una pierna", c:"Igual que el puente, con una pierna estirada.", m:["gluteos","isquios"] },
+  Hip_Circles:                { f:"Standing_Hip_Circles", n:"Círculos de cadera", c:"Parado, agarrado de algo, círculos amplios con la rodilla.", m:["gluteos","cuadriceps"] },
+  Calf_Raises_Band:           { f:"Calf_Raises_-_With_Bands", n:"Elevación de talones", c:"Subí en puntas de pie, pausa arriba y bajá lento.", m:["pantorrillas"] },
+};
+const ACT_POR_MUSCULO = {
+  pecho:["Incline_Push_Up","Cross_Over_Bands","Arm_Circles"],
+  espalda:["Band_Pull_Apart","Cat_Stretch","Back_Flyes_Bands","Superman"],
+  hombros:["Arm_Circles","External_Rotation_Band","Band_Pull_Apart","Shoulder_Circles","Upright_Row_Bands"],
+  biceps:["Curl_Banda","Wrist_Circles"], triceps:["Overhead_Triceps_Band","Band_Skull_Crusher","Incline_Push_Up_Close"],
+  antebrazos:["Wrist_Circles"], abdominales:["Dead_Bug","Plank"],
+  cuadriceps:["Bodyweight_Squat","Walking_Lunge","Hip_Circles"], isquios:["Band_Good_Morning","Inchworm","Worlds_Greatest_Stretch"],
+  gluteos:["Glute_Bridge","Single_Leg_Bridge","Hip_Circles"], pantorrillas:["Calf_Raises_Band"],
+};
+const ACT_LBL = { pecho:"Pecho", espalda:"Espalda", hombros:"Hombros", biceps:"Bíceps", triceps:"Tríceps", antebrazos:"Antebrazos", abdominales:"Abdominales", cuadriceps:"Cuádriceps", isquios:"Isquios", gluteos:"Glúteos", pantorrillas:"Gemelos" };
+function actElegir(){
+  const pts = {};
+  const ents = (dayDraft && dayDraft.entries) || [];
+  ents.forEach(en=>{
+    const ids = en.circuito ? (en.circuito.items||[]).map(i=>i.exerciseId) : [en.exerciseId];
+    ids.forEach(id=>{ const ex = id && exerciseById(id); if(!ex) return;
+      (ex.mus||[]).forEach(m=> pts[m] = (pts[m]||0) + 2); (ex.mus2||[]).forEach(m=> pts[m] = (pts[m]||0) + 1); });
+  });
+  const mus = Object.keys(pts).filter(m=>ACT_POR_MUSCULO[m]).sort((a,b)=> pts[b]-pts[a]);
+  const out = [], usados = new Set(), idx = {};
+  for(let vuelta=0; out.length<5 && vuelta<6; vuelta++){
+    for(const m of mus){ if(out.length>=5) break;
+      const lista = ACT_POR_MUSCULO[m]; let i = idx[m]||0;
+      while(i<lista.length && usados.has(lista[i])) i++;
+      if(i<lista.length){ usados.add(lista[i]); out.push(lista[i]); } idx[m] = i+1; }
+  }
+  ["Arm_Circles","Worlds_Greatest_Stretch","Cat_Stretch","Bodyweight_Squat","Band_Pull_Apart"].forEach(k=>{ if(out.length<5 && !usados.has(k)){ usados.add(k); out.push(k); } });
+  return { mus: mus.slice(0,5), ej: out };
+}
+function actImg(e, f){ return e.k ? photoSrc(e.k, f) : `vid/act_${e.f}-${f}.webp`; }
+function actHtml(){
+  const A = actElegir();
+  return `<div class="modal-head"><div><h2>⚡ Activación de hoy</h2>
+      <div class="act-mus">${A.mus.length ? A.mus.map(m=>`<span>${ACT_LBL[m]||m}</span>`).join("") : `<span>Cuerpo completo</span>`}</div>
+      <div class="af-muted">Se arma sola con los músculos de tu rutina de hoy</div></div>
+    <button class="modal-close" type="button" data-action="close-modal">${ICON.close}</button></div>
+    <div class="act-tip">💡 Hacé los 5 seguidos, suave y sin cansarte, en un solo lugar (piso, colchoneta o banda). Tocá la imagen para verla grande.</div>
+    ${A.ej.map((k,i)=>{ const e = ACT_EJ[k]; return `<div class="act-ej">
+      <button type="button" class="act-vid" data-act="zoom" aria-label="Ver ${e.n} más grande"><img src="${actImg(e,0)}" alt="" loading="lazy"><img class="b" src="${actImg(e,1)}" alt="" loading="lazy"><i>▶</i></button>
+      <div class="act-t"><b>${i+1} · ${e.n}</b><small>${e.c}</small></div>
+      <div class="act-dose">2×10<small>series × reps</small></div></div>`; }).join("")}
+    <div class="act-ok">✓ Listo, a entrenar 💪</div>
+    <div class="af-muted" style="text-align:center;margin-top:6px;">≈ 6–8 minutos · Imágenes: Free Exercise DB (dominio público)</div>`;
+}
+document.addEventListener("click", e=>{
+  const b = e.target.closest && e.target.closest("[data-act]"); if(!b) return;
+  if(b.dataset.act==="abrir"){ try{ syncDayDraftFromDom(); }catch(_){} openModal(actHtml(), true); return; }
+  if(b.dataset.act==="zoom"){ b.closest(".act-ej").classList.toggle("big"); }
 });
 (function cbInit(){
   let tries = 0;
