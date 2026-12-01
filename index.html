@@ -213,6 +213,17 @@
   /* ---------- Hoy: tarjeta de ejercicio (4 cuadros: ejercicio / series / repeticiones / kilos) ---------- */
   .day-ex-card{ background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:12px; margin-bottom:10px; }
   /* ---------- Circuito: varios ejercicios seguidos dentro de una tarjeta ---------- */
+  .def-step{ display:flex; justify-content:space-between; align-items:baseline; gap:8px; margin-top:12px; font-size:.92rem; }
+  .def-step span{ font-family:"IBM Plex Mono",monospace; font-weight:600; }
+  .def-big{ color:var(--accent); font-size:1.15rem; }
+  .def-act{ display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin-top:6px; }
+  .def-act button{ border:1.5px solid var(--line); background:var(--surface-2); color:var(--ink); border-radius:9px; padding:7px 4px; cursor:pointer; font-family:"IBM Plex Mono",monospace; font-size:.85rem; }
+  .def-act button b{ display:block; font-family:"IBM Plex Sans",sans-serif; font-size:.78rem; margin-top:2px; } .def-act button small{ display:block; font-family:"IBM Plex Sans",sans-serif; font-size:.62rem; color:var(--ink-2); }
+  .def-act button.on{ border-color:var(--accent); color:var(--accent); background:rgba(255,122,41,.1); }
+  .def-op{ display:flex; justify-content:space-between; align-items:center; gap:8px; background:var(--surface-2); border-radius:9px; padding:8px 10px; margin-top:6px; border:1.5px solid transparent; }
+  .def-op b{ display:block; font-size:.9rem; } .def-op small{ display:block; font-size:.72rem; color:var(--ink-2); }
+  .def-op span{ font-family:"IBM Plex Mono",monospace; font-weight:600; font-size:1.05rem; white-space:nowrap; } .def-op span small{ display:inline; }
+  .def-op.rec{ border-color:var(--good); } .def-op.rec b{ color:var(--good); }
   .act-head{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
   .act-btn{ border:0; border-radius:10px; padding:8px 14px; font-weight:800; font-size:.95rem; cursor:pointer; color:#1a0f00; background:linear-gradient(135deg,#ff7a29,#ffb020); box-shadow:0 0 0 3px rgba(255,122,41,.18); }
   .act-mus{ display:flex; gap:5px; flex-wrap:wrap; margin:6px 0 4px; }
@@ -3643,8 +3654,8 @@ function render(){
   else if(state.view==="guardar") renderGuardar();
 }
 /* ---- Guía fija: cómo subir una actualización a GitHub (para tenerla siempre a mano) ---- */
-const APP_VERSION = "v38";
-const APP_BUILD = "2026-12-01b";   // cambia en cada versión publicada: la app avisa cuando hay una nueva
+const APP_VERSION = "v39";
+const APP_BUILD = "2026-12-01c";   // cambia en cada versión publicada: la app avisa cuando hay una nueva
 const GUIA_PASOS = [
   { t:"Descargar", d:["Tocá el .zip que te pasa Claude","Queda en <b>Descargas</b>"] },
   { t:"Descomprimir", d:["Clic derecho en el zip → <b>Extraer todo</b> → <b>Extraer</b>","Se abre una carpeta con <code>index.html</code>, <code>sw.js</code> y <code>vid</code>"] },
@@ -6512,6 +6523,51 @@ function mtPlan(){
   const carb = Math.max(80, Math.round((kcal - prot*4 - gras*9)/4/5)*5);
   return { s, t, p, obj, dif, quiere, ritmo, semanas, fecha, kcal, prot, gras, carb };
 }
+/* 🔥 Armá tu déficit calórico (en Mi plan, al lado del peso).
+   1) Basales: Mifflin-St Jeor (peso, altura, edad y sexo). Si faltan edad o altura, usa la fórmula
+      simple de la publicación que pasó Martin: peso × 24 (× 0,9 mujer).
+   2) Mantenimiento = basales × actividad (1,2 sedentario · 1,5 activo · 1,8 muy activo).
+   3) Déficit según el ritmo (las mismas semanas del recuadro "Tiempo para el objetivo"):
+      kg por semana × 7.700 kcal ÷ 7 días. Nunca por debajo de las basales ni de 1.500 (h) / 1.200 (m). */
+const DEF_ACT = [["1.2","Sedentario","2-3 mil pasos"],["1.5","Activo","6-8 mil pasos o gym"],["1.8","Muy activo","+10 mil pasos y gym"]];
+function defCalc(d){
+  const c = aliCfg, p = aliPesoAl(d), kg = (p && p.kg) || aliN(c.peso), obj = aliN(c.pesoObj);
+  if(!kg) return null;
+  const cm = aliN(c.altura), ed = aliN(c.edad), mujer = c.sexo==="m";
+  const completo = !!(cm && ed);
+  const basal = completo ? 10*kg + 6.25*cm - 5*ed + (mujer?-161:5) : kg*24*(mujer?0.9:1);
+  const act = ["1.2","1.5","1.8"].includes(String(c.defAct)) ? String(c.defAct) : "1.5";
+  const mant = basal * Number(act);
+  const piso = Math.max(basal, mujer ? 1200 : 1500);
+  const dif = obj ? kg - obj : 0, baja = dif > 0.5;
+  const ritmos = baja ? [["Rápido", Math.min(1, kg*0.01)], ["Recomendado", Math.min(1, kg*0.0075)], ["Tranquilo", kg*0.005]] : [];
+  const op = ritmos.map(([n,r])=>{ const deficit = r*ALI_KCAL_KG/7; const comer = Math.max(piso, mant - deficit);
+    const real = (mant - comer)*7/ALI_KCAL_KG; const sem = real>0 ? Math.ceil(dif/real) : 0;
+    return { n, comer: Math.round(comer/50)*50, deficit: Math.round((mant-comer)/10)*10, sem, limitado: comer>mant-deficit }; });
+  return { kg, obj, completo, basal, act, mant, baja, op };
+}
+function defHtml(d){
+  const D = defCalc(d), f = v=> Math.round(v).toLocaleString("es-AR");
+  if(!D) return `<h3 class="pg-h3" style="margin-top:0;">🔥 Armá tu déficit calórico</h3><div class="empty">Registrá tu pesaje para calcularlo.</div>`;
+  return `<h3 class="pg-h3" style="margin-top:0;">🔥 Armá tu déficit calórico</h3>
+    <div class="def-step"><b>1 · Calorías basales</b><span>${f(D.basal)} kcal</span></div>
+    <div class="af-muted">${D.completo ? "Con tu peso, altura, edad y sexo (lo que gasta tu cuerpo en reposo)." : "Fórmula simple: peso × 24. Completá <b>edad y altura</b> en Mis datos para que sea más exacto."}</div>
+    <div class="def-step"><b>2 · Tu actividad</b></div>
+    <div class="def-act">${DEF_ACT.map(([v,l,x])=>`<button type="button" class="${D.act===v?"on":""}" data-def="${v}">× ${v.replace(".",",")}<b>${l}</b><small>${x}</small></button>`).join("")}</div>
+    <div class="def-step"><b>Mantenimiento</b><span class="def-big">${f(D.mant)} kcal</span></div>
+    <div class="af-muted">Comiendo esto no subís ni bajás.</div>
+    ${D.baja ? `<div class="def-step"><b>3 · Tu déficit para llegar a ${String(D.obj).replace(".",",")} kg</b></div>
+      ${D.op.map(o=>`<div class="def-op ${o.n==="Recomendado"?"rec":""}"><div><b>${o.n}</b><small>−${f(o.deficit)} kcal por día · ${o.sem} semanas</small></div><span>${f(o.comer)}<small> kcal/día</small></span></div>`).join("")}
+      ${D.op.some(o=>o.limitado) ? `<div class="af-muted">Para cuidar el músculo, nunca comas menos que tus basales: por eso algún ritmo tarda un poco más.</div>` : ""}
+      <button type="button" class="btn btn-sm btn-primary" data-def="usar" style="margin-top:8px;">✓ Usar el recomendado (${f(D.op[1].comer)} kcal)</button>`
+    : `<div class="af-muted" style="margin-top:8px;">Poné un peso objetivo menor a tu peso actual y te armo el déficit.</div>`}`;
+}
+document.addEventListener("click", e=>{
+  const b = e.target.closest && e.target.closest("[data-def]"); if(!b) return;
+  const v = b.dataset.def;
+  if(v==="usar"){ const D = defCalc(todayStr()); if(!D || !D.baja) return; aliCfg.kcal = D.op[1].comer; aliSaveCfg(); toast(`✓ Objetivo diario: ${D.op[1].comer} kcal`); return renderAlimentacion(); }
+  aliCfg.defAct = v; aliSaveCfg(); renderAlimentacion();
+});
 function mtLi(ok, txt){ return `<li class="${ok===true?"ok":ok===false?"no":""}">${ok===true?"✅":ok===false?"⚠️":"👉"} ${txt}</li>`; }
 function rxMeta(el){
   const P = mtPlan(), s = P.s, R = mtRec(), lunes = mtLunesDelMes(), hoy = todayStr();
@@ -6530,20 +6586,7 @@ function rxMeta(el){
         <input type="number" step="0.5" data-alic="pesoObj" value="${aliEsc(aliCfg.pesoObj)}" placeholder="¿A cuánto querés llegar?"></div>
       ${aliTiempoBox(hoy)}
     </div>
-    <div class="today-panel mt-card">
-      <h3 class="pg-h3" style="margin-top:0;">🔔 Recordatorio de pesaje · lunes de ${mesNombre}</h3>
-      <div class="mt-rec">
-        <label>1er aviso<input type="time" data-mtr="h1" value="${aliEsc(R.h1)}"></label>
-        <label>2do aviso (opcional)<input type="time" data-mtr="h2" value="${aliEsc(R.h2)}"></label>
-      </div>
-      <label class="mt-check"><input type="checkbox" data-mtr="on" ${R.on?"checked":""}> Avisarme dentro de la app</label>
-      <div class="mt-lunes">${lunes.length ? lunes.map(k=>`<span>Lun ${fmtShort(k)}</span>`).join("") : `<span class="af-muted">No quedan lunes este mes: el mes que viene se renuevan solos.</span>`}</div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
-        <button class="btn btn-sm btn-primary" data-mt="ics" ${lunes.length?"":"disabled"}>📅 Agregar al calendario del celular</button>
-        ${typeof Notification!=="undefined" && !notifOk ? `<button class="btn btn-sm" data-mt="notif">🔔 Permitir avisos</button>`:""}
-      </div>
-      <p class="af-muted" style="margin:8px 0 0;">Dentro de la app avisa a esa hora si la tenés abierta. Para que suene <b>aunque esté cerrada</b>, tocá "Agregar al calendario": el calendario del celular te avisa los ${lunes.length} lunes que quedan del mes. Al empezar el mes, volvé a tocarlo.</p>
-    </div>
+    <div class="today-panel mt-card">${defHtml(hoy)}</div>
   </div>
 
   <div class="today-panel">
@@ -6711,7 +6754,7 @@ function miaPrompt(soloDia){
     return `${k} (${l}): ${MIA.cfg.dias[k]==="free" ? "LIBRE, no armar" : cs.length ? "armar " + cs.join(", ") + (cs.length<4 ? " (el resto de las comidas es libre)" : "") : "LIBRE"}`; }).join("\n");
   return `Sos nutricionista deportivo en Resistencia, Chaco (Argentina, NEA). Armá un menú con alimentos fáciles de conseguir en la zona (pescados de río como surubí o boga, mandioca, zapallo, mamón, chipá, mbeyú, pollo, carne vacuna magra, huevos, legumbres, verduras y frutas de estación), en voseo y con cantidades concretas (gramos, unidades, tazas).
 Objetivo diario de un día con dieta completa: ${o.kcal} kcal · proteína ${o.p} g · carbohidratos ${o.c} g · grasas ${o.g} g. En los días parciales, cada comida armada respeta la proporción de ese objetivo.
-Persona: ${aliCfg.edad?aliCfg.edad+" años, ":""}${aliCfg.sexo==="f"?"mujer":"hombre"}, entrena pesas de lunes a viernes.
+Persona: ${aliCfg.edad?aliCfg.edad+" años, ":""}${aliCfg.sexo==="m"?"mujer":"hombre"}, entrena pesas de lunes a viernes.
 Días:
 ${dias}
 Observaciones de la persona (respetalas): ${MIA.cfg.obs ? MIA.cfg.obs : "ninguna"}
