@@ -3654,8 +3654,8 @@ function render(){
   else if(state.view==="guardar") renderGuardar();
 }
 /* ---- Guía fija: cómo subir una actualización a GitHub (para tenerla siempre a mano) ---- */
-const APP_VERSION = "v40";
-const APP_BUILD = "2026-12-01d";   // cambia en cada versión publicada: la app avisa cuando hay una nueva
+const APP_VERSION = "v41";
+const APP_BUILD = "2026-12-02a";   // cambia en cada versión publicada: la app avisa cuando hay una nueva
 const GUIA_PASOS = [
   { t:"Descargar", d:["Tocá el .zip que te pasa Claude","Queda en <b>Descargas</b>"] },
   { t:"Descomprimir", d:["Clic derecho en el zip → <b>Extraer todo</b> → <b>Extraer</b>","Se abre una carpeta con <code>index.html</code>, <code>sw.js</code> y <code>vid</code>"] },
@@ -7951,19 +7951,19 @@ document.addEventListener("change", e=>{
    publicadas en vid/act_<id>-0/1.webp, animadas en loop; tocá para agrandar o pausar. */
 const ACT_EJ = {
   Incline_Push_Up:            { f:"Incline_Push-Up", n:"Flexiones inclinadas", c:"Manos en un banco o la pared, cuerpo recto, bajá el pecho lento.", m:["pecho","triceps"] },
-  Cross_Over_Bands:           { f:"Cross_Over_-_With_Bands", n:"Cruce de brazos con banda", c:"Banda detrás de la espalda, juntá las manos adelante del pecho.", m:["pecho","hombros"] },
+  Cross_Over_Bands:           { f:"Cross_Over_-_With_Bands", n:"Cruce de brazos con banda", c:"Banda amarilla detrás de la espalda, juntá las manos adelante del pecho.", m:["pecho","hombros"] },
   Arm_Circles:                { f:"Arm_Circles", n:"Círculos de brazos", c:"Brazos estirados a los costados, círculos chicos que van creciendo.", m:["hombros","pecho"] },
-  Band_Pull_Apart:            { f:"Band_Pull_Apart", n:"Separación de banda", c:"Brazos estirados al frente, abrí la banda hasta el pecho juntando omóplatos.", m:["espalda","hombros"] },
+  Band_Pull_Apart:            { f:"Band_Pull_Apart", n:"Separación de banda", c:"Banda amarilla, brazos estirados al frente, abrí la banda hasta el pecho juntando omóplatos.", m:["espalda","hombros"] },
   Cat_Stretch:                { f:"Cat_Stretch", n:"Gato-camello", c:"En cuatro patas, arqueá y redondeá la espalda despacio.", m:["espalda","abdominales"] },
   Superman:                   { f:"Superman", n:"Superman", c:"Boca abajo, levantá brazos y piernas 1 segundo y bajá.", m:["espalda","gluteos"] },
-  Back_Flyes_Bands:           { f:"Back_Flyes_-_With_Bands", n:"Pájaro con banda", c:"Inclinado, abrí los brazos hacia atrás apretando la espalda.", m:["espalda","hombros"] },
-  External_Rotation_Band:     { f:"External_Rotation_with_Band", n:"Rotación externa con banda", c:"Codo pegado al cuerpo a 90°, llevá la mano hacia afuera.", m:["hombros"] },
+  Lateral_Raise_Band:         { f:"Lateral_Raise_-_With_Bands", n:"Elevación lateral con banda", c:"Pisá la banda amarilla, subí los brazos a los costados hasta los hombros, suave.", m:["hombros"] },
+  Shoulder_Press_Band:        { f:"Shoulder_Press_-_With_Bands", n:"Press de hombros con banda", c:"Pisá la banda amarilla, manos a la altura de los hombros y empujá hacia arriba.", m:["hombros","triceps"] },
   Upright_Row_Bands:          { f:"Upright_Row_-_With_Bands", n:"Remo al mentón con banda", c:"Pisá la banda y subí los codos hasta el pecho, suave.", m:["hombros","espalda"] },
   Shoulder_Circles:           { f:"Shoulder_Circles", n:"Círculos de hombros", c:"Subí los hombros a las orejas y giralos hacia atrás.", m:["hombros","espalda"] },
   Curl_Banda:                 { k:"curl_banda_elastica", n:"Curl con banda", c:"Pisá la banda, codos pegados, subí sin balancear.", m:["biceps","antebrazos"] },
   Wrist_Circles:              { f:"Wrist_Circles", n:"Círculos de muñeca", c:"Manos entrelazadas, girá las muñecas para los dos lados.", m:["antebrazos","biceps"] },
-  Overhead_Triceps_Band:      { f:"Speed_Band_Overhead_Triceps", n:"Tríceps con banda sobre la cabeza", c:"Codos arriba y quietos, estirá los brazos hacia el techo.", m:["triceps"] },
-  Band_Skull_Crusher:         { f:"Band_Skull_Crusher", n:"Rompecráneos con banda", c:"Acostado, codos fijos apuntando arriba, estirá y volvé lento.", m:["triceps"] },
+  Push_Ups_Close:             { f:"Push-Ups_-_Close_Triceps_Position", n:"Flexiones cerradas en colchoneta", c:"Manos juntas debajo del pecho, codos pegados. Si cuesta, con rodillas apoyadas.", m:["triceps","pecho"] },
+  Body_Up:                    { f:"Body-Up", n:"Plancha a manos (body-up)", c:"En plancha sobre antebrazos, estirá los brazos hasta quedar en manos y volvé.", m:["triceps","abdominales"] },
   Incline_Push_Up_Close:      { f:"Incline_Push-Up_Close-Grip", n:"Flexiones inclinadas cerradas", c:"Manos juntas en un banco, codos pegados al cuerpo.", m:["triceps","pecho"] },
   Dead_Bug:                   { f:"Dead_Bug", n:"Bicho muerto (dead bug)", c:"Boca arriba, estirá brazo y pierna contraria sin despegar la espalda.", m:["abdominales"] },
   Plank:                      { f:"Plank", n:"Plancha", c:"Antebrazos y puntas de pie, cuerpo recto (10 = 10 segundos).", m:["abdominales","hombros"] },
@@ -7972,19 +7972,20 @@ const ACT_EJ = {
   Band_Good_Morning:          { f:"Band_Good_Morning", n:"Buenos días con banda", c:"Banda bajo los pies y en la nuca, cadera atrás con espalda recta.", m:["isquios","gluteos"] },
   Inchworm:                   { f:"Inchworm", n:"Gusano (inchworm)", c:"Inclinate, caminá con las manos hasta plancha y volvé.", m:["isquios","abdominales","hombros"] },
   Worlds_Greatest_Stretch:    { f:"Worlds_Greatest_Stretch", n:"Estocada con estiramiento", c:"Zancada profunda, codo al piso y girá el torso hacia arriba.", m:["isquios","cuadriceps","gluteos"] },
-  Glute_Bridge:               { f:"Butt_Lift_Bridge", n:"Puente de glúteo", c:"Boca arriba, subí la cadera apretando glúteos 1 segundo.", m:["gluteos","isquios"] },
+  Glute_Bridge:               { f:"Butt_Lift_Bridge", n:"Puente de glúteo", c:"En la colchoneta, banda verde en las rodillas: subí la cadera y empujá las rodillas afuera.", m:["gluteos","isquios"] },
   Single_Leg_Bridge:          { f:"Single_Leg_Glute_Bridge", n:"Puente a una pierna", c:"Igual que el puente, con una pierna estirada.", m:["gluteos","isquios"] },
   Hip_Circles:                { f:"Standing_Hip_Circles", n:"Círculos de cadera", c:"Parado, agarrado de algo, círculos amplios con la rodilla.", m:["gluteos","cuadriceps"] },
+  Monster_Walk:               { f:"Monster_Walk", n:"Pasos laterales con banda", c:"Banda verde arriba de las rodillas, semi agachado, pasos al costado sin juntar los pies.", m:["gluteos","cuadriceps"] },
   Calf_Raises_Band:           { f:"Calf_Raises_-_With_Bands", n:"Elevación de talones", c:"Subí en puntas de pie, pausa arriba y bajá lento.", m:["pantorrillas"] },
 };
 const ACT_POR_MUSCULO = {
   pecho:["Incline_Push_Up","Cross_Over_Bands","Arm_Circles"],
-  espalda:["Band_Pull_Apart","Cat_Stretch","Back_Flyes_Bands","Superman"],
-  hombros:["Arm_Circles","External_Rotation_Band","Band_Pull_Apart","Shoulder_Circles","Upright_Row_Bands"],
-  biceps:["Curl_Banda","Wrist_Circles"], triceps:["Overhead_Triceps_Band","Band_Skull_Crusher","Incline_Push_Up_Close"],
+  espalda:["Band_Pull_Apart","Cat_Stretch","Superman","Upright_Row_Bands"],
+  hombros:["Arm_Circles","Lateral_Raise_Band","Band_Pull_Apart","Shoulder_Press_Band","Shoulder_Circles","Upright_Row_Bands"],
+  biceps:["Curl_Banda","Wrist_Circles"], triceps:["Incline_Push_Up_Close","Push_Ups_Close","Body_Up"],
   antebrazos:["Wrist_Circles"], abdominales:["Dead_Bug","Plank"],
   cuadriceps:["Bodyweight_Squat","Walking_Lunge","Hip_Circles"], isquios:["Band_Good_Morning","Inchworm","Worlds_Greatest_Stretch"],
-  gluteos:["Glute_Bridge","Single_Leg_Bridge","Hip_Circles"], pantorrillas:["Calf_Raises_Band"],
+  gluteos:["Glute_Bridge","Monster_Walk","Single_Leg_Bridge","Hip_Circles"], pantorrillas:["Calf_Raises_Band"],
 };
 const ACT_LBL = { pecho:"Pecho", espalda:"Espalda", hombros:"Hombros", biceps:"Bíceps", triceps:"Tríceps", antebrazos:"Antebrazos", abdominales:"Abdominales", cuadriceps:"Cuádriceps", isquios:"Isquios", gluteos:"Glúteos", pantorrillas:"Gemelos" };
 function actElegir(){
@@ -8013,7 +8014,7 @@ function actHtml(){
       <div class="act-mus">${A.mus.length ? A.mus.map(m=>`<span>${ACT_LBL[m]||m}</span>`).join("") : `<span>Cuerpo completo</span>`}</div>
       <div class="af-muted">Se arma sola con los músculos de tu rutina de hoy</div></div>
     <button class="modal-close" type="button" data-action="close-modal">${ICON.close}</button></div>
-    <div class="act-tip">💡 Hacé los 5 seguidos, suave y sin cansarte, en un solo lugar (piso, colchoneta o banda). Tocá la imagen para verla grande.</div>
+    <div class="act-tip">💡 Hacé los 5 seguidos, suave y sin cansarte, en un solo lugar, sin máquinas: piso, colchoneta, banda amarilla o banda verde. Tocá la imagen para verla grande.</div>
     ${A.ej.map((k,i)=>{ const e = ACT_EJ[k]; return `<div class="act-ej">
       <button type="button" class="act-vid" data-act="zoom" aria-label="Ver ${e.n} más grande"><img src="${actImg(e,0)}" alt="" loading="lazy"><img class="b" src="${actImg(e,1)}" alt="" loading="lazy"><i>▶</i></button>
       <div class="act-t"><b>${i+1} · ${e.n}</b><small>${e.c}</small></div>
