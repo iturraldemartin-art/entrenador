@@ -231,6 +231,7 @@
   .act-tip{ background:var(--surface-2); border-radius:8px; padding:9px 11px; font-size:.84rem; margin:4px 0 6px; }
   .act-ej{ display:grid; grid-template-columns:110px 1fr auto; gap:12px; align-items:center; background:var(--surface-2); border-radius:12px; padding:8px; margin-top:8px; }
   .act-vid{ position:relative; width:110px; height:110px; border:0; padding:0; border-radius:10px; overflow:hidden; background:#fff; cursor:pointer; }
+  #cb-run .cb-vid{ display:block; width:auto; max-width:100%; height:32vh; margin:6px auto; border-radius:12px; background:#000; }
   .act-vid img, .act-vid video{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
   .act-vid img.b{ animation:actfr 1.6s steps(1) infinite; }
   @keyframes actfr{ 0%{ opacity:0; } 50%{ opacity:1; } }
@@ -1564,6 +1565,16 @@ const PATTERN_LABEL = { push:"Empuje", pull:"Tracción", squat:"Sentadilla", hin
 const EX_PHOTO = new Set(["custom_f5861d15-8ddc-45d9-99b2-8bf61e817a49","custom_73a02213-42d8-4472-aa79-6950b8c16759","custom_3c362c5b-d84a-484f-809c-b43549b66c8f","custom_c0f4dad2-e73e-4a41-9e83-08f86d9791ca","custom_93222666-633f-4a25-ade8-7c5111dbd2f3","custom_e0817d8c-79db-41fb-9793-d256c33f2573","custom_02a3762f-dd45-4dac-8bd2-9ae4ae1aa50f","custom_24710b00-613d-486e-b6f1-fb859779f8f8","custom_25d575fb-3256-4c8a-87f0-1acd4982ba2a","custom_37fc84ea-20a9-45cb-9f0f-9c8395ba8db9","custom_44bf03e4-dec7-4d37-ba35-45ba0ee4831d","custom_db11ee42-4214-4778-9017-126c3524dfee","abdominales_maquina", "abduccion_aduccion_maquina", "apertura_inclinada_mancuernas", "bicicleta_fija", "buenos_dias", "cinta_caminata_trote", "cruce_polea", "crunch_abdominal", "crunch_polea_alta", "curl_21", "curl_banco_scott", "curl_banda_elastica", "curl_barra_cerrado", "curl_barra_prono", "curl_biceps_barra_manc", "curl_concentrado", "curl_femoral_sentado", "curl_inverso_barra", "curl_martillo", "curl_muneca_barra", "curl_muneca_inverso", "curl_polea_baja", "dominadas", "elevacion_frontal", "elevacion_lateral", "elevacion_lateral_maquina", "elevacion_lateral_polea", "elevacion_piernas_colgado", "elevacion_rodillas_paralelas", "eliptico", "escalador", "estocada_localizada", "extension_biceps_bayesian", "extension_cuadriceps_maquina", "extension_triceps_polea_cuerda", "extension_triceps_polea_unilateral", "facepull_polea", "femoral_camilla", "femoral_hip_thrust", "flexiones_lastradas", "fondos_banco", "fondos_maquina", "fondos_o_flexiones", "gemelos", "gemelos_prensa", "gemelos_sentado", "giro_ruso", "hack_cuadriceps", "hip_thrust_barra", "jalon_pecho", "jalon_tras_nuca", "pajaro_posterior_mancuernas", "paseo_granjero", "patada_gluteo_polea", "patada_triceps_mancuerna", "pec_deck_contractora", "peso_muerto", "peso_muerto_rumano", "plancha_abdominal", "plancha_lateral", "prensa_piernas", "prensa_una_pierna", "press_arnold", "press_banca_mancuernas", "press_banca_plano", "press_cerrado_banca", "press_declinado", "press_frances_barra", "press_hombro_unilateral_suelo", "press_inclinado_mancuernas", "press_inclinado_maquina", "press_militar", "press_militar_mancuernas", "press_plano_smith", "puente_gluteo_una_pierna", "puente_gluteos", "pullover_polea", "remo_barra", "remo_en_t", "remo_hack_neutro", "remo_hack_prono", "remo_invertido", "remo_mancuerna_un_brazo", "remo_maquina_sentado", "remo_menton", "remo_polea_baja_barra", "remoergometro", "rueda_abdominal", "salto_soga", "sentadilla_bulgara", "sentadilla_frontal", "sentadilla_libre_mancuernas", "sentadilla_smith", "sentadilla_sumo", "step_up_cajon", "trapecio_encogimientos", "triceps_tras_nuca_mancuerna", "triceps_tras_nuca_polea_soga", "zancada_caminando"]);
 // Video propio para ejercicios puntuales (recorte de un video que pasó Martin; crédito al autor).
 const EX_VIDEO = {
+  "custom_828475bb-79b8-4048-9378-ee5c3d8bddc0": {"credit": "Video: Dfxp36Iu6KY (Instagram, instagram.com/p/Dfxp36Iu6KY) · recortado al press a una mano", "frames": [{"t": "1 · Arriba", "c": "Brazo estirado sobre la cabeza, la otra mano en el abdomen."}, {"t": "2 · Bajada", "c": "Bajá la mancuerna controlada hasta la altura de la oreja."}, {"t": "3 · Abajo", "c": "Mancuerna al costado de la cara, codo apenas adelante."}], "steps": ["De pie (o sentado), una mancuerna en una mano a la altura del hombro; la otra mano en el abdomen para sentir que no te arqueás.", "Abdomen y glúteos firmes: el cuerpo no se inclina hacia el costado.", "Empujá la mancuerna hacia arriba en línea recta hasta estirar el brazo.", "Bajá lento (2 segundos) hasta la altura de la oreja.", "Hacé las 10 con un brazo y después las 10 con el otro: eso es 1 serie."]},
+  "custom_2a709f7b-9650-4a4c-8723-489ecf05e75e": {"credit": "Video: @travyjsmith (Instagram, instagram.com/p/DfqopsnAage) · técnica de Charles Glass", "frames": [{"t": "1 · Arriba", "c": "Brazos estirados al frente a la altura de los hombros."}, {"t": "2 · Giro", "c": "Arriba girá las mancuernas hacia adentro (palmas al piso)."}, {"t": "3 · Vuelta", "c": "Volvé a palmas enfrentadas y bajá a los muslos."}], "steps": ["Sentado, mancuernas MUY livianas apoyadas en los muslos, palmas enfrentadas.", "Subí los brazos estirados al frente hasta la altura de los hombros.", "Arriba, girá las mancuernas hacia adentro (palmas mirando al piso).", "Volvé a girarlas (palmas enfrentadas) y bajalas lento a los muslos.", "Va al final del hombro para quemar: poco peso, 8 a 12 repeticiones, sin balancear."]},
+  "press_militar_mancuernas": {"credit": "Video: @tilmonkeaton (Instagram, instagram.com/p/DexNz34SZHI) · recortado al press", "frames": [{"t": "1 · Arriba", "c": "Brazos casi estirados sobre la cabeza, mancuernas apenas juntas."}, {"t": "2 · Bajada", "c": "Bajá controlado hasta que las mancuernas queden a la altura de las orejas."}, {"t": "3 · Empuje", "c": "Subí en línea recta sin arquear la espalda baja."}], "steps": ["Sentado en banco con respaldo bien vertical (o parado), una mancuerna en cada mano a la altura de los hombros, palmas hacia adelante.", "Abdomen firme y espalda apoyada: la zona lumbar no se arquea.", "Empujá las mancuernas hacia arriba en línea recta hasta casi estirar los brazos, sin chocarlas.", "Bajá lento (2 segundos) hasta que queden a la altura de las orejas.", "Codos un poco hacia adelante, no abiertos del todo hacia los costados: cuida el hombro."]},
+  "elevacion_lateral": {"credit": "Video: @isaacmartinez.f (Instagram, instagram.com/p/DbEZrkrt_y2) · recortado a la técnica", "frames": [{"t": "1 · Abajo", "c": "Mancuernas a los costados, un poco por delante del cuerpo."}, {"t": "2 · Arriba", "c": "Subí hasta la altura del hombro, brazos un poco adelante (en diagonal)."}, {"t": "3 · Bajada", "c": "Bajá lento, sin dejar caer la mancuerna."}], "steps": ["Parado, una mancuerna en cada mano, codos apenas doblados y fijos.", "Las manos empiezan un poco por delante del cuerpo, no al costado del muslo.", "Subí los brazos en diagonal (un poco hacia adelante, no en cruz) hasta la altura del hombro. No más arriba.", "Arriba, la mano no supera al codo: es el codo el que lleva el movimiento.", "Bajá lento (2 segundos). Sin balancear el cuerpo ni subir los hombros a las orejas: si pasa, bajá el peso."]},
+  "custom_68051e89-b2a6-46f1-bfcf-ade6d4b65586": {"credit": "Video: @powerhouse_health_fitness_ (Instagram, instagram.com/p/DgQBRwIgGQW) · acelerado ×2", "frames": [{"t": "1 · Frontal", "c": "Pecho apoyado en el banco inclinado, subí las mancuernas al frente."}, {"t": "2 · Diagonal / lateral", "c": "Sin parar, abrí los brazos en diagonal y después a los costados."}, {"t": "3 · Abajo", "c": "Mancuernas colgando, brazos estirados: arranca la siguiente vuelta."}], "steps": ["Banco inclinado a unos 45°. Apoyá el pecho en el respaldo, mirando hacia el banco, pies firmes en el piso.", "Una mancuerna liviana en cada mano, brazos colgando, codos apenas doblados.", "8 elevaciones FRONTALES: subí al frente hasta la altura de los hombros.", "Sin descansar, 8 elevaciones en DIAGONAL (brazos en forma de Y).", "Sin descansar, 8 elevaciones LATERALES (brazos en cruz). Total 24 seguidas = 1 serie. Mirá CB ▶ Guía."]},
+  "custom_94f24b3f-7acd-4480-bcd6-dcbac28e01f2": {"credit": "Video: @bazuka.coach (Instagram, instagram.com/p/Df0I6mKRHDX) · recortado a la técnica", "frames": [{"t": "1 · Adelante", "c": "Desde los costados, juntá los brazos estirados adelante."}, {"t": "2 · Arriba", "c": "Subí los brazos estirados por encima de la cabeza."}, {"t": "3 · Vuelta", "c": "Hacé el camino inverso: adelante, a los costados y abajo."}], "steps": ["Sentado con respaldo, mancuernas MUY livianas (2 a 4 kg), brazos estirados.", "1) Subí los brazos a los costados hasta la altura del hombro (lateral).", "2) Sin bajar, juntalos adelante. 3) Subilos por encima de la cabeza.", "4) Bajalos adelante. 5) Abrilos a los costados. 6) Bajalos a los costados del cuerpo.", "Esos 6 movimientos son 1 repetición. Todo lento y controlado, sin balancear."]},
+  "extension_triceps_polea_cuerda": {"credit": "Video: @chimobifit (Instagram, instagram.com/p/DaLDDoosYK4) · solo la parte bien hecha", "frames": [{"t": "1 · Arriba", "c": "Codos pegados a los costados, soga a la altura del pecho."}, {"t": "2 · Empuje", "c": "Solo se mueve el antebrazo; los codos no se adelantan."}, {"t": "3 · Abajo", "c": "Brazos estirados y tríceps apretado 1 segundo."}], "steps": ["Polea alta con soga. Torso apenas inclinado hacia adelante, pies firmes.", "Codos PEGADOS a los costados: no se mueven en todo el ejercicio.", "Empujá la soga hacia abajo hasta estirar los brazos y abrí un poco la soga al final.", "Apretá el tríceps 1 segundo abajo.", "Subí lento hasta 90°. Error común: adelantar los codos y empujar con el hombro; si pasa, bajá el peso."]},
+  "triceps_tras_nuca_polea_soga": {"credit": "Video: @arys.fit (Instagram, instagram.com/p/DR9vsJejSMs) · recortado al tras nuca", "frames": [{"t": "1 · Atrás", "c": "Mano detrás de la cabeza, codo apuntando al techo."}, {"t": "2 · Extensión", "c": "Estirá el brazo hacia arriba sin mover el codo."}, {"t": "3 · Arriba", "c": "Brazo estirado, apretá el tríceps y volvé lento."}], "steps": ["Polea baja (o a la altura de la cintura). Dale la espalda a la polea, un pie adelante para estabilizarte.", "Agarrá la soga con las dos manos detrás de la cabeza (en el video lo hace a una mano: es el mismo movimiento).", "Codos apuntando al techo, cerca de la cabeza: no se abren.", "Estirá los brazos hacia arriba hasta quedar rectos y apretá el tríceps.", "Bajá lento detrás de la cabeza hasta sentir que estira el tríceps."]},
+  "custom_9d69028f-24ab-4f2a-9e04-070e9ce2c89d": {"credit": "Video: @ifbb_pro__themachine_ddlodlo (Instagram, instagram.com/p/DeOu5FzocAy)", "frames": [{"t": "1 · Abajo", "c": "Barra W detrás de la cabeza, codos flexionados apuntando arriba."}, {"t": "2 · Extensión", "c": "Estirá los brazos hacia arriba y adelante."}, {"t": "3 · Vuelta", "c": "Bajá lento doblando solo los codos."}], "steps": ["Banco inclinado (30–45°) con la cabeza hacia la polea baja. Barra W enganchada a la polea.", "Acostado, agarrá la barra W por encima de la cabeza, agarre cerrado.", "Codos apuntando arriba y quietos: solo se mueve el antebrazo.", "Estirá los brazos hasta quedar casi rectos y apretá el tríceps.", "Bajá lento detrás de la cabeza hasta sentir el estiramiento. Sin abrir los codos."]},
+  "custom_c3c65eb8-573b-4c68-835f-e47e0654dc3b": {"credit": "Video: @sorinsandor_ifbb_elite_pro (Instagram, instagram.com/p/Dehof8ZtQhI) · recortado a la técnica", "frames": [{"t": "1 · 20 reps", "c": "Peso moderado: arrancás con 20 repeticiones."}, {"t": "2 · Empuje", "c": "Codos pegados, estirá abajo sin soltar."}, {"t": "3 · Subir peso", "c": "Subí 2 placas y seguí sin descansar."}], "steps": ["Polea alta (soga o barra). Codos pegados al cuerpo, como en el tríceps en polea.", "20 repeticiones con peso moderado.", "Sin soltar la polea, subí 2 placas → 15 repeticiones.", "Subí 2 placas → 10 repeticiones. Subí 2 placas → 5 repeticiones.", "Todo seguido: 50 repeticiones = 1 serie. Técnica antes que peso. Mirá CB ▶ Guía."]},
   "remo_menton": {
     credit: "Video: @entrenadoralfredodorame (Instagram) · recortado a la vista de frente",
     frames: [
@@ -1982,7 +1993,7 @@ function dowKeyFromDate(dt){ const j=dt.getDay(); return ["dom","lun","mar","mie
 // Corrimiento de rutinas SOLO por una semana (fecha → rutina de qué día se hace). Pasada la fecha, todo vuelve solo a lo normal.
 // Semana del 12/10/2026: el lunes 12 fue feriado → mar hace la del lunes, mié la del martes, jue la del miércoles,
 // vie la del jueves, y la rutina del viernes se suprime. La planificación de la Semana NO se modifica.
-const PLAN_CORRIDO = { "2026-10-13":"lun", "2026-10-14":"mar", "2026-10-15":"mie", "2026-10-16":"jue", "2026-11-17":"mie", "2026-11-18":"mar", "2026-11-24":"mie", "2026-11-25":"lun", "2026-11-26":"mar", "2026-11-27":"jue", "2026-12-01":"mie", "2026-12-02":"mar" };
+const PLAN_CORRIDO = { "2026-10-13":"lun", "2026-10-14":"mar", "2026-10-15":"mie", "2026-10-16":"jue", "2026-11-17":"mie", "2026-11-18":"mar", "2026-11-24":"mie", "2026-11-25":"lun", "2026-11-26":"mar", "2026-11-27":"jue", "2026-12-01":"mie", "2026-12-02":"mar", "2026-12-09":"mar", "2026-12-10":"mie", "2026-12-11":"jue" };
 function planDow(ds){ return PLAN_CORRIDO[ds] || dowKeyFromDate(dsToDate(ds)); }
 function uid(){ return (crypto.randomUUID ? crypto.randomUUID() : (Date.now().toString(36)+Math.random().toString(36).slice(2))); }
 
@@ -3654,8 +3665,8 @@ function render(){
   else if(state.view==="guardar") renderGuardar();
 }
 /* ---- Guía fija: cómo subir una actualización a GitHub (para tenerla siempre a mano) ---- */
-const APP_VERSION = "v43";
-const APP_BUILD = "2026-12-02c";   // cambia en cada versión publicada: la app avisa cuando hay una nueva
+const APP_VERSION = "v44";
+const APP_BUILD = "2026-12-02d";   // cambia en cada versión publicada: la app avisa cuando hay una nueva
 const GUIA_PASOS = [
   { t:"Descargar", d:["Tocá el .zip que te pasa Claude","Queda en <b>Descargas</b>"] },
   { t:"Descomprimir", d:["Clic derecho en el zip → <b>Extraer todo</b> → <b>Extraer</b>","Se abre una carpeta con <code>index.html</code>, <code>sw.js</code> y <code>vid</code>"] },
@@ -4952,7 +4963,6 @@ const FERIADOS_2026 = {
   "2026-10-12": { tipo:"feriado", motivo:"Diversidad Cultural" },
   "2026-11-09": { tipo:"feriado", motivo:"Visita del Papa" },
   "2026-11-23": { tipo:"feriado", motivo:"Soberanía Nacional" },
-  "2026-12-07": { tipo:"nolab",   motivo:"Puente turístico" },
   "2026-12-08": { tipo:"feriado", motivo:"Inmaculada Concepción" },
   "2026-12-25": { tipo:"feriado", motivo:"Navidad" }
 };
@@ -7675,7 +7685,7 @@ const CB_TIPOS = { continuas:"Series continuas", restpause:"Rest-pause", drop:"D
 let exCombos = {}, cbEdit = null, cbRun = null;
 function cbNorm(c){ if(!c || !c.bloques) return c; const gr = +c.ret||0, out = [];
   c.bloques.forEach(b=>{ const veces = Math.max(1, +b.x||1), ret = (b.ret!==undefined && b.ret!==null) ? +b.ret||0 : gr;
-    for(let k=0;k<veces;k++) out.push({ r:+b.r||1, x:1, ret }); });
+    for(let k=0;k<veces;k++) out.push(Object.assign({ r:+b.r||1, x:1, ret }, b.n?{n:b.n}:{})); });
   return Object.assign({}, c, { bloques:out, ret:0, desc:0 }); }
 function cbDelNombre(name){ // "retención 5 [7x2+5x2+3x2]" escrito en el nombre del ejercicio
   const n = String(name||""), b = n.match(/\[([^\]]+)\]/); if(!b) return null;
@@ -7686,7 +7696,7 @@ function cbDelNombre(name){ // "retención 5 [7x2+5x2+3x2]" escrito en el nombre
 }
 function exCombo(id){ const c = exCombos[id]; if(c && c.borrado) return null; if(c && c.bloques && c.bloques.length) return cbNorm(c); const ex = exerciseById(id); return ex ? cbDelNombre(ex.n) : null; }
 function cbResumen(c){ c = cbNorm(c); const tot = c.bloques.reduce((a,b)=>a+b.r,0);
-  return `${CB_TIPOS[c.tipo]||"Combinación"} · ${c.bloques.map(b=>`${b.r}${b.ret?` (${b.ret} s)`:""}`).join(" → ")} = ${tot} reps`; }
+  return `${CB_TIPOS[c.tipo]||"Combinación"} · ${c.bloques.map(b=>`${b.r}${b.n?` ${b.n}`:""}${b.ret?` (${b.ret} s)`:""}`).join(" → ")} = ${tot} reps`; }
 function exCbLine(id){ const c = exCombo(id); if(!c) return "";
   return `<div class="ex-cb-line"><span class="ex-cb-tag">CB</span><span>${cbResumen(c)}</span><button type="button" class="btn btn-sm" data-cbgo="${id}">▶ Guía</button></div>`; }
 function exCbBtn(id){ const has = !!exCombo(id); return `<button type="button" class="btn btn-sm btn-ghost ex-cb-btn ${has?"has":""}" data-excb="${id}" title="Combinación de series (CB)" aria-label="Combinación de series">CB</button>`; }
@@ -7694,9 +7704,12 @@ function cbModal(){
   const c = cbEdit, ex = exerciseById(c.id);
   openModal(`<div class="modal-head"><div><h2>CB · Combinación de series</h2><div style="color:var(--ink-2);font-size:.85rem;">${ex?ex.n:""} · se guarda para este ejercicio</div></div>
     <button class="modal-close" type="button" data-action="close-modal">${ICON.close}</button></div>
+    ${hasVideo(c.id) ? `<video class="cb-vid" src="vid/${c.id}.mp4" poster="vid/${c.id}-1.webp" autoplay muted loop playsinline style="display:block;max-width:100%;height:30vh;margin:0 auto 8px;border-radius:12px;background:#000;"></video>
+      <ol class="steps-list" style="font-size:.88rem;margin:0 0 10px;">${(EX_VIDEO[c.id].steps||[]).map(x=>`<li>${x}</li>`).join("")}</ol>` : ""}
+    ${c.nota ? `<div class="cb-prev" style="margin-bottom:8px;">💡 ${aliEsc(c.nota)}</div>` : ""}
     <div class="field"><label>Tipo</label><div class="pl-chips">${Object.entries(CB_TIPOS).map(([k,l])=>`<button type="button" class="chip filter-chip ${c.tipo===k?"on":""}" data-cbt="${k}">${l}</button>`).join("")}</div></div>
     <div class="field"><label>Bloques (repeticiones + retención)</label>
-      ${c.bloques.map((b,i)=>`<div class="cb-bl"><span>Bloque ${i+1}</span>
+      ${c.bloques.map((b,i)=>`<div class="cb-bl"><span>Bloque ${i+1}${b.n?` · ${aliEsc(b.n)}`:""}</span>
         <div class="pl-step"><button type="button" data-cbb="${i}:r:-1">−</button><b>${b.r}</b><button type="button" data-cbb="${i}:r:1">+</button></div><small>reps</small>
         <span>·</span><div class="pl-step"><button type="button" data-cbb="${i}:ret:-1">−</button><b>${b.ret||0}</b><button type="button" data-cbb="${i}:ret:1">+</button></div><small>seg retención</small>
         <button type="button" class="btn btn-icon btn-ghost btn-sm" data-cbdel="${i}" aria-label="Quitar bloque">✕</button></div>`).join("")}
@@ -7718,14 +7731,14 @@ document.addEventListener("click", async e=>{
   if(ds.cbadd){ keepNota(); const last = cbEdit.bloques[cbEdit.bloques.length-1]; cbEdit.bloques.push({ r: last ? Math.max(1,last.r-2) : 10, x:1, ret: last ? (+last.ret||0) : 0 }); return cbModal(); }
   if(ds.cbn){ keepNota(); const [f,d] = ds.cbn.split(":"); cbEdit[f] = Math.max(0, Math.min(f==="ret"?60:300, (cbEdit[f]||0) + (+d))); return cbModal(); }
   if(ds.cbsave){ keepNota(); const id = cbEdit.id;
-    const val = ds.cbsave==="del" ? { borrado:true } : { tipo:cbEdit.tipo, ret:0, bloques:cbEdit.bloques.map(b=>({ r:b.r, x:1, ret:+b.ret||0 })), desc:0, nota:(cbEdit.nota||"").trim() };
+    const val = ds.cbsave==="del" ? { borrado:true } : { tipo:cbEdit.tipo, ret:0, bloques:cbEdit.bloques.map(b=>Object.assign({ r:b.r, x:1, ret:+b.ret||0 }, b.n?{n:b.n}:{})), desc:0, nota:(cbEdit.nota||"").trim() };
     exCombos = Object.assign({}, exCombos, { [id]: val }); cbEdit = null; closeModal(); try{ redrawDayEditor(); }catch(_){ try{ render(); }catch(__){} }
     if(!db){ toast("Sin conexión: no se guardó"); return; }
     try{ await db.doc("meta/combos").set(exCombos); toast(ds.cbsave==="del" ? "CB quitada" : "CB guardada"); }catch(_){ toast("No se pudo guardar"); }
     return; }
   if(ds.cbgo){ const c = exCombo(ds.cbgo); if(!c) return; const ex = exerciseById(ds.cbgo);
-    const pasos = c.bloques.map((b,bi)=>({ txt:`${b.r} repeticiones`, sub:`Bloque ${bi+1} de ${c.bloques.length}`, reps:b.r, ret:+b.ret||0 }));
-    cbRun = { n: ex ? ex.n : "", c, pasos, i:0, t:0, timer:null, hechas:0 }; try{ if(typeof requestWakeLock==="function") requestWakeLock(); }catch(_){} return cbRender(); }
+    const pasos = c.bloques.map((b,bi)=>({ txt:`${b.r} repeticiones${b.n?` · ${b.n}`:""}`, sub:`Bloque ${bi+1} de ${c.bloques.length}`, reps:b.r, ret:+b.ret||0 }));
+    cbRun = { id: ds.cbgo, n: ex ? ex.n : "", c, pasos, i:0, t:0, timer:null, hechas:0 }; try{ if(typeof requestWakeLock==="function") requestWakeLock(); }catch(_){} return cbRender(); }
   if(ds.cbrun){ const R = cbRun; if(!R) return;
     if(ds.cbrun==="x"){ clearInterval(R.timer); cbRun = null; return cbRender(); }
     if(ds.cbrun==="prev"){ clearInterval(R.timer); R.t = 0; R.i = Math.max(0, R.i-1); return cbRender(); }
@@ -7745,6 +7758,7 @@ function cbRender(){
   o.innerHTML = `<div class="rx-cook-in">
     <div class="rx-cook-top"><b>CB · ${aliEsc(R.n)}</b><span>Paso ${R.i+1} de ${R.pasos.length}</span><button class="btn btn-sm" data-cbrun="x">✕ Salir</button></div>
     <div class="rx-cook-bar"><div style="width:${(R.i+1)/R.pasos.length*100}%"></div></div>
+    ${R.id && hasVideo(R.id) ? `<video class="cb-vid" src="vid/${R.id}.mp4" poster="vid/${R.id}-1.webp" autoplay muted loop playsinline></video>` : ""}
     ${p.desc ? `<p class="rx-cook-step">😮‍💨 Descanso</p><div class="rx-cook-timer"><span class="mono">${segTxt(R.t)}</span></div>`
       : `<div class="cb-sub">${aliEsc(p.sub)}</div><p class="rx-cook-step">${aliEsc(p.txt)}</p>
          ${p.ret ? `<div class="rx-cook-timer">${R.t>0 ? `<span class="mono">${R.t}</span><span>retené…</span>` : `<button class="btn btn-primary" data-cbrun="ret">⏱ Retención ${p.ret} s</button>`}<small class="af-muted">en la contracción de cada repetición</small></div>` : ""}`}
