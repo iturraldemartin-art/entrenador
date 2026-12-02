@@ -231,11 +231,11 @@
   .act-tip{ background:var(--surface-2); border-radius:8px; padding:9px 11px; font-size:.84rem; margin:4px 0 6px; }
   .act-ej{ display:grid; grid-template-columns:110px 1fr auto; gap:12px; align-items:center; background:var(--surface-2); border-radius:12px; padding:8px; margin-top:8px; }
   .act-vid{ position:relative; width:110px; height:110px; border:0; padding:0; border-radius:10px; overflow:hidden; background:#fff; cursor:pointer; }
-  .act-vid img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  .act-vid img, .act-vid video{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
   .act-vid img.b{ animation:actfr 1.6s steps(1) infinite; }
   @keyframes actfr{ 0%{ opacity:0; } 50%{ opacity:1; } }
   .act-vid i{ position:absolute; right:5px; bottom:5px; background:rgba(0,0,0,.6); color:#fff; font-style:normal; font-size:.7rem; border-radius:10px; padding:1px 7px; }
-  .act-ej.big{ grid-template-columns:1fr auto; } .act-ej.big .act-vid{ grid-column:1/-1; width:100%; height:auto; aspect-ratio:4/3; }
+  .act-ej.big{ grid-template-columns:1fr auto; } .act-ej.big .act-vid{ grid-column:1/-1; width:100%; height:auto; aspect-ratio:4/3; } .act-ej.big .act-vid video{ object-fit:contain; background:#000; }
   .act-t b{ display:block; font-family:"Rajdhani",sans-serif; font-size:1.12rem; line-height:1.15; }
   .act-t small{ display:block; font-size:.8rem; color:var(--ink-2); margin-top:3px; line-height:1.35; }
   .act-dose{ text-align:center; border:1.5px solid var(--accent); border-radius:10px; padding:7px 9px; font-family:"IBM Plex Mono",monospace; font-size:1.15rem; font-weight:600; color:var(--accent); }
@@ -3654,8 +3654,8 @@ function render(){
   else if(state.view==="guardar") renderGuardar();
 }
 /* ---- Guía fija: cómo subir una actualización a GitHub (para tenerla siempre a mano) ---- */
-const APP_VERSION = "v42";
-const APP_BUILD = "2026-12-02b";   // cambia en cada versión publicada: la app avisa cuando hay una nueva
+const APP_VERSION = "v43";
+const APP_BUILD = "2026-12-02c";   // cambia en cada versión publicada: la app avisa cuando hay una nueva
 const GUIA_PASOS = [
   { t:"Descargar", d:["Tocá el .zip que te pasa Claude","Queda en <b>Descargas</b>"] },
   { t:"Descomprimir", d:["Clic derecho en el zip → <b>Extraer todo</b> → <b>Extraer</b>","Se abre una carpeta con <code>index.html</code>, <code>sw.js</code> y <code>vid</code>"] },
@@ -7960,7 +7960,7 @@ const ACT_EJ = {
   Shoulder_Press_Band:        { f:"Shoulder_Press_-_With_Bands", n:"Press de hombros con banda", c:"Pisá la banda amarilla, manos a la altura de los hombros y empujá hacia arriba.", m:["hombros","triceps"] },
   Upright_Row_Bands:          { f:"Upright_Row_-_With_Bands", n:"Remo al mentón con banda", c:"Pisá la banda y subí los codos hasta el pecho, suave.", m:["hombros","espalda"] },
   Shoulder_Circles:           { f:"Shoulder_Circles", n:"Círculos de hombros", c:"Subí los hombros a las orejas y giralos hacia atrás.", m:["hombros","espalda"] },
-  Curl_Banda:                 { f:"Curl_Banda_Pisada", n:"Curl con banda", c:"Pisá el medio de la banda amarilla con los dos pies, agarrá las puntas, codos pegados y subí sin balancear.", m:["biceps","antebrazos"] },
+  Curl_Banda:                 { f:"Curl_Banda_Pisada", v:"vid/act_Curl_Banda_Pisada.mp4", n:"Curl con banda", c:"Pisá el medio de la banda amarilla, pies al ancho de cadera. Agarrá las puntas con las palmas hacia adelante, codos pegados al cuerpo. Subí las manos hasta los hombros, apretá 1 segundo y bajá lento sin balancear el cuerpo.", m:["biceps","antebrazos"] },
   Wrist_Circles:              { f:"Wrist_Circles", n:"Círculos de muñeca", c:"Manos entrelazadas, girá las muñecas para los dos lados.", m:["antebrazos","biceps"] },
   Push_Ups_Close:             { f:"Push-Ups_-_Close_Triceps_Position", n:"Flexiones cerradas en colchoneta", c:"Manos juntas debajo del pecho, codos pegados. Si cuesta, con rodillas apoyadas.", m:["triceps","pecho"] },
   Body_Up:                    { f:"Body-Up", n:"Plancha a manos (body-up)", c:"En plancha sobre antebrazos, estirá los brazos hasta quedar en manos y volvé.", m:["triceps","abdominales"] },
@@ -8015,7 +8015,7 @@ function actHtml(){
     <button class="modal-close" type="button" data-action="close-modal">${ICON.close}</button></div>
     <div class="act-tip">💡 Hacé los 5 seguidos, suave y sin cansarte, en un solo lugar, sin máquinas: piso, colchoneta, banda amarilla o banda verde. Tocá la imagen para verla grande.</div>
     ${A.ej.map((k,i)=>{ const e = ACT_EJ[k]; return `<div class="act-ej">
-      <button type="button" class="act-vid" data-act="zoom" aria-label="Ver ${e.n} más grande"><img src="${actImg(e,0)}" alt="" loading="lazy"><img class="b" src="${actImg(e,1)}" alt="" loading="lazy"><i>▶</i></button>
+      <button type="button" class="act-vid" data-act="zoom" aria-label="Ver ${e.n} más grande">${e.v ? `<video src="${e.v}" poster="${actImg(e,0)}" autoplay muted loop playsinline preload="metadata"></video>` : `<img src="${actImg(e,0)}" alt="" loading="lazy"><img class="b" src="${actImg(e,1)}" alt="" loading="lazy">`}<i>▶</i></button>
       <div class="act-t"><b>${i+1} · ${e.n}</b><small>${e.c}</small></div>
       <div class="act-dose">2×10<small>series × reps</small></div></div>`; }).join("")}
     <div class="act-ok">✓ Listo, a entrenar 💪</div>
