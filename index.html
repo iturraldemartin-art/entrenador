@@ -224,6 +224,25 @@
   .def-op b{ display:block; font-size:.9rem; } .def-op small{ display:block; font-size:.72rem; color:var(--ink-2); }
   .def-op span{ font-family:"IBM Plex Mono",monospace; font-weight:600; font-size:1.05rem; white-space:nowrap; } .def-op span small{ display:inline; }
   .def-op.rec{ border-color:var(--good); } .def-op.rec b{ color:var(--good); }
+  .cd-btn{ border:0; border-radius:10px; padding:8px 14px; font-weight:800; font-size:.95rem; cursor:pointer; color:#00201c; background:linear-gradient(135deg,#2ec4b6,#7ee081); box-shadow:0 0 0 3px rgba(46,196,182,.2); font-variant-numeric:tabular-nums; }
+  .cd-btn.on{ animation:cdpulse 1.4s infinite; } .cd-btn.hecho{ opacity:.6; } @keyframes cdpulse{ 50%{ box-shadow:0 0 0 7px rgba(46,196,182,.12); } }
+  .dy-sum{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:4px 0 12px; }
+  .dy-card{ background:var(--surface-2); border-radius:12px; padding:12px 14px; border-left:4px solid var(--accent); }
+  .dy-card.c{ border-left-color:#2ec4b6; }
+  .dy-card h4{ margin:0 0 6px; font-family:"Rajdhani",sans-serif; font-size:1.05rem; display:flex; justify-content:space-between; gap:6px; }
+  .dy-card h4 small{ font:600 .72rem "IBM Plex Sans",sans-serif; color:#7ee081; } .dy-card h4 small.run{ color:#ffb020; } .dy-card h4 small.off{ color:var(--ink-2); }
+  .dy-big{ font:600 1.6rem "IBM Plex Mono",monospace; } .dy-row{ display:flex; gap:14px; flex-wrap:wrap; font-size:.8rem; color:var(--ink-2); margin-top:4px; } .dy-row b{ color:var(--ink); }
+  .dy-bar{ display:flex; gap:2px; height:8px; margin-top:8px; } .dy-bar i{ flex:1; border-radius:2px; background:#2c3134; }
+  @media (max-width:560px){ .dy-sum{ grid-template-columns:1fr; } }
+  .cdm .big{ font:600 56px "IBM Plex Mono",monospace; text-align:center; margin-top:4px; }
+  .cdm .cap{ text-align:center; color:var(--ink-2); font-size:.82rem; margin-bottom:10px; }
+  .cdm .stats{ display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; } .cdm .stats div{ background:var(--surface-2); border-radius:10px; padding:8px; text-align:center; }
+  .cdm .stats b{ display:block; font:600 20px "IBM Plex Mono",monospace; } .cdm .stats small{ color:var(--ink-2); font-size:.74rem; }
+  .cdm .heat{ display:grid; grid-template-columns:repeat(30,1fr); gap:2px; height:50px; align-items:end; margin-top:12px; } .cdm .heat i{ border-radius:2px; background:#2c3134; }
+  .cdm .tk{ display:flex; justify-content:space-between; font:500 10px "IBM Plex Mono",monospace; color:var(--ink-2); margin-top:3px; }
+  .cdm .zn{ display:flex; gap:6px; margin-top:10px; font-size:.74rem; } .cdm .zn span{ flex:1; text-align:center; background:var(--surface-2); border-radius:8px; padding:5px; } .cdm .zn .cur{ outline:2px solid #ffb020; }
+  .cdm .cdgo{ width:100%; border:0; border-radius:12px; padding:13px; font-weight:800; font-size:1rem; margin-top:12px; cursor:pointer; background:linear-gradient(135deg,#2ec4b6,#7ee081); color:#00201c; }
+  .cdm .cdgo.stop{ background:#e5484d; color:#fff; }
   .act-head{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
   .act-btn{ border:0; border-radius:10px; padding:8px 14px; font-weight:800; font-size:.95rem; cursor:pointer; color:#1a0f00; background:linear-gradient(135deg,#ff7a29,#ffb020); box-shadow:0 0 0 3px rgba(255,122,41,.18); }
   .act-mus{ display:flex; gap:5px; flex-wrap:wrap; margin:6px 0 4px; }
@@ -2515,6 +2534,9 @@ async function initStorage(){
       timerSyncBeepBase();
       render();
     }, ()=>{});
+    db.collection("cardio").onSnapshot(snap=>{
+      const c={}; snap.docs.forEach(d=>{ c[d.id]=d.data(); }); state.cardio = c; cdSyncBase(); render(); cdTick();
+    }, ()=>{});
     db.collection("sessions").onSnapshot(snap=>{
       const s={}, fut={}, t=todayStr();
       // Un día futuro nunca cuenta como hecho: si se guardó algo (por abrirlo antes), queda aparte.
@@ -3665,8 +3687,8 @@ function render(){
   else if(state.view==="guardar") renderGuardar();
 }
 /* ---- Guía fija: cómo subir una actualización a GitHub (para tenerla siempre a mano) ---- */
-const APP_VERSION = "v44";
-const APP_BUILD = "2026-12-02d";   // cambia en cada versión publicada: la app avisa cuando hay una nueva
+const APP_VERSION = "v45";
+const APP_BUILD = "2026-12-02e";   // cambia en cada versión publicada: la app avisa cuando hay una nueva
 const GUIA_PASOS = [
   { t:"Descargar", d:["Tocá el .zip que te pasa Claude","Queda en <b>Descargas</b>"] },
   { t:"Descomprimir", d:["Clic derecho en el zip → <b>Extraer todo</b> → <b>Extraer</b>","Se abre una carpeta con <code>index.html</code>, <code>sw.js</code> y <code>vid</code>"] },
@@ -4038,8 +4060,9 @@ function dayEditorBody(d){
 
   return `
     <div class="today-panel-head">
-      <div class="act-head"><h2>Entreno del día</h2><button type="button" class="act-btn" data-act="abrir">⚡ Activación</button></div>
+      <div class="act-head"><h2>Entreno del día</h2><button type="button" class="act-btn" data-act="abrir">⚡ Activación</button>${cdBtnHtml(d.dateStr)}</div>
     </div>
+    ${cdResumenHtml(d)}
     ${PLAN_CORRIDO[d.dateStr] ? `<div class="rules-note" style="border-left-color:#1E88E5;">🔁 <b>Semana corrida:</b> hoy toca la rutina del <b>${DOW_LABEL[PLAN_CORRIDO[d.dateStr]].toLowerCase()}</b>. Cambio solo por esta vez; después sigue la rutina normal.</div>` : ""}
     <div class="rules-note"><b>Regla de siempre:</b> movilidad de zona y calentamiento antes de empezar.</div>
     <div>${rows || `<p style="color:var(--ink-2);font-size:.88rem;margin:2px 0 14px;">Sin ejercicios para este día. Configurá el día en la pestaña Semana, o agregá uno acá.</p>
@@ -7956,6 +7979,98 @@ document.addEventListener("change", e=>{
   syncDayDraftFromDom();
   if(f==="exerciseId" && it.exerciseId && !it.peso){ try{ const last = lastSessionFor(it.exerciseId, dayDraft.dateStr); if(last && last.peso) it.peso = String(last.peso); }catch(_){} }
   circCommit(en);
+});
+
+/* ======================= 🚶 CARDIO (caminata en cinta) =======================
+   Botón al lado de Activación. No toca el reloj de la rutina. ▶ Empezar arranca un reloj aparte,
+   suena cada 10 minutos y ■ Terminar lo guarda solo (sin banderita). Se guarda en "cardio/<fecha>":
+   {date, ms, runningSince}. Calorías ≈ caminata moderada 3,5 MET × peso × horas. Meta de salud: 150 min/semana. */
+const CD_AVISO_MS = 10*60*1000, CD_META_SEM = 150, CD_MET = 3.5, CD_SEG = 30;
+let cdLastAviso = -1, cdIntv = null, cdSwMark = -1;
+function cdDoc(ds){ return (state.cardio||{})[ds] || null; }
+function cdMs(ds){ const c = cdDoc(ds); if(!c) return 0; return (Number(c.ms)||0) + (c.runningSince ? Math.max(0, Date.now()-Number(c.runningSince)) : 0); }
+function cdCorriendo(){ return Object.keys(state.cardio||{}).find(d=>state.cardio[d] && state.cardio[d].runningSince) || null; }
+function cdKg(ds){ try{ const p = aliPesoAl(ds); return (p && p.kg) || aliN(aliCfg.peso) || 80; }catch(_){ return 80; } }
+function cdKcal(ms, ds){ return Math.round(CD_MET * cdKg(ds) * ms/3600000); }
+function cdSemana(ds){ const dt = dsToDate(ds), dow = (dt.getDay()+6)%7; let tot = 0;
+  for(let i=0;i<7;i++){ const x = new Date(dt); x.setDate(dt.getDate()-dow+i); tot += cdMs(todayStr(x)); } return Math.floor(tot/60000); }
+function cdColor(m){ return m<5 ? "#2e86de" : m<15 ? "#2ec4b6" : m<25 ? "#ffb020" : "#e5484d"; }
+function cdClock(ms){ const s = Math.floor(ms/1000), h = Math.floor(s/3600), m = Math.floor(s%3600/60), x = s%60;
+  return (h ? h+":"+String(m).padStart(2,"0") : String(m).padStart(2,"0")) + ":" + String(x).padStart(2,"0"); }
+function cdBtnHtml(ds){
+  const run = cdCorriendo()===ds, ms = cdMs(ds);
+  if(run) return `<button type="button" class="cd-btn on" data-cd="abrir" id="cd-btn">🚶 ${cdClock(ms)}</button>`;
+  if(ms>=60000) return `<button type="button" class="cd-btn hecho" data-cd="abrir" id="cd-btn">✓ Cardio ${Math.round(ms/60000)}′</button>`;
+  return `<button type="button" class="cd-btn" data-cd="abrir" id="cd-btn">🚶 Cardio</button>`;
+}
+function cdBarHtml(min){ return Array.from({length:CD_SEG},(_,m)=>`<i style="${m<min?`background:${cdColor(m)}`:""}"></i>`).join(""); }
+function cdResumenHtml(d){
+  const ds = d.dateStr, ens = (d.entries||[]).filter(e=>e.exerciseId);
+  const rms = timerMsFor(ds), rrun = !!(state.timers[ds] && state.timers[ds].runningSince);
+  const series = ens.reduce((a,e)=>a+(Number(e.series||e.sets)||0),0);
+  const rk = Math.round(5 * cdKg(ds) * rms/3600000);
+  const rst = dayClosed(ds) ? `<small>🏁 terminada</small>` : rrun ? `<small class="run">● en curso</small>` : `<small class="off">sin terminar</small>`;
+  const cms = cdMs(ds), crun = cdCorriendo()===ds, cmin = Math.floor(cms/60000);
+  const cst = crun ? `<small class="run" id="cd-st">● caminando</small>` : cms>=60000 ? `<small>✓ guardado</small>` : `<small class="off">tocá 🚶 Cardio</small>`;
+  return `<div class="dy-sum">
+    <div class="dy-card"><h4>🏋️ Rutina del día ${rst}</h4><div class="dy-big">${rms>=60000?fmtDur(rms):"0 min"}</div>
+      <div class="dy-row"><span><b>${ens.length}</b> ejercicios</span><span><b>${series}</b> series</span><span><b>≈ ${rk}</b> kcal</span></div>
+      <div class="dy-bar">${ens.map(e=>`<i style="background:${exDone(e)?"#ff7a29":"#5a3a26"}"></i>`).join("")}</div></div>
+    <div class="dy-card c"><h4>🚶 Cardio del día ${cst}</h4><div class="dy-big" id="cd-big">${crun ? cdClock(cms) : (cmin+" min")}</div>
+      <div class="dy-row"><span><b id="cd-kc">≈ ${cdKcal(cms,ds)}</b> kcal</span><span>semana <b id="cd-sem">${cdSemana(ds)}/${CD_META_SEM}</b> min</span></div>
+      <div class="dy-bar" id="cd-bar">${cdBarHtml(cmin)}</div></div>
+  </div>`;
+}
+function cdModalHtml(){
+  const ds = todayStr(), run = cdCorriendo()===ds, ms = cdMs(ds), min = Math.floor(ms/60000);
+  const avisos = Math.floor(ms/CD_AVISO_MS), prox = CD_AVISO_MS - (ms % CD_AVISO_MS);
+  const zona = min<5?0:min<15?1:min<25?2:3;
+  const heat = Array.from({length:CD_SEG},(_,m)=>`<i style="height:${30+Math.min(m,25)*2.6}%;${m<=min&&ms>0?`background:${cdColor(m)}`:""}"></i>`).join("");
+  return `<div class="modal-head"><div><h2>🚶 Caminata en cinta</h2><div class="af-muted">ritmo moderado · el reloj de la rutina no se toca</div></div>
+      <button class="modal-close" type="button" data-action="close-modal">${ICON.close}</button></div>
+    <div class="cdm">
+      <div class="big" id="cdm-clock">${cdClock(ms)}</div>
+      <div class="cap" id="cdm-cap">${run ? `próximo aviso 🔔 en ${cdClock(prox)}` : (ms ? "pausado · tocá Empezar para seguir" : "suena cada 10 minutos")}</div>
+      <div class="stats"><div><b id="cdm-min">${min}</b><small>minutos</small></div><div><b id="cdm-kc">${cdKcal(ms,ds)}</b><small>kcal aprox.</small></div><div><b id="cdm-av">${avisos}</b><small>avisos 🔔</small></div></div>
+      <div class="heat" id="cdm-heat">${heat}</div><div class="tk"><span>0</span><span>10 🔔</span><span>20 🔔</span><span>30 min</span></div>
+      <div class="zn">${["🔵 Entrada<br>0–5","🟢 Quema<br>5–15","🟠 Ritmo<br>15–25","🔴 Extra<br>25+"].map((z,i)=>`<span class="${run&&i===zona?"cur":""}">${z}</span>`).join("")}</div>
+      ${run ? `<button type="button" class="cdgo stop" data-cd="parar">■ Terminar</button>` : `<button type="button" class="cdgo" data-cd="empezar">▶ Empezar</button>`}
+      <div class="af-muted" style="text-align:center;margin-top:8px;">Semana: <b>${cdSemana(ds)} de ${CD_META_SEM} min</b> de cardio</div>
+    </div>`;
+}
+async function cdGuardar(ds, data){ state.cardio = Object.assign({}, state.cardio||{}, { [ds]: data }); if(db){ try{ await db.doc("cardio/"+ds).set(data); }catch(_){ toast("No se pudo guardar el cardio"); } } }
+function cdSyncBase(){ const d = cdCorriendo(); cdLastAviso = d ? Math.floor(cdMs(d)/CD_AVISO_MS) : -1; }
+function cdTick(){
+  const d = cdCorriendo();
+  if(!d){ clearInterval(cdIntv); cdIntv = null; try{ swCancelar("cardio"); }catch(_){} return; }
+  if(!cdIntv) cdIntv = setInterval(cdTick, 1000);
+  const ms = cdMs(d), n = Math.floor(ms/CD_AVISO_MS), min = Math.floor(ms/60000);
+  if(cdLastAviso<0) cdLastAviso = n;
+  if(n > cdLastAviso){ cdLastAviso = n; playBeep(`🚶 ${n*10} min de caminata`, true); toast(`🚶 ${n*10} minutos de caminata · ${cdKcal(ms,d)} kcal`); }
+  const falta = CD_AVISO_MS - (ms % CD_AVISO_MS);
+  if(falta < 270000 && cdSwMark !== n+1){ cdSwMark = n+1; try{ swAvisar("cardio", falta, "🚶 Caminata", `${(n+1)*10} minutos de caminata`); }catch(_){} }
+  const set = (id, v)=>{ const el = document.getElementById(id); if(el && el.textContent!==String(v)) el.textContent = v; };
+  const b = document.getElementById("cd-btn"); if(b && b.classList.contains("on")) set("cd-btn", "🚶 "+cdClock(ms));
+  set("cd-big", cdClock(ms)); set("cd-kc", "≈ "+cdKcal(ms,d)); set("cd-sem", cdSemana(d)+"/"+CD_META_SEM);
+  const bar = document.getElementById("cd-bar"); if(bar && bar.dataset.m!==String(min)){ bar.dataset.m = min; bar.innerHTML = cdBarHtml(min); }
+  set("cdm-clock", cdClock(ms)); set("cdm-cap", `próximo aviso 🔔 en ${cdClock(falta)}`); set("cdm-min", min); set("cdm-kc", cdKcal(ms,d)); set("cdm-av", n);
+  const zi = min<5?0:min<15?1:min<25?2:3; document.querySelectorAll(".cdm .zn span").forEach((z,i)=>z.classList.toggle("cur", i===zi));
+  const h = document.getElementById("cdm-heat"); if(h && h.dataset.m!==String(min)){ h.dataset.m = min; h.innerHTML = Array.from({length:CD_SEG},(_,m)=>`<i style="height:${30+Math.min(m,25)*2.6}%;${m<=min?`background:${cdColor(m)}`:""}"></i>`).join(""); }
+}
+document.addEventListener("click", async e=>{
+  const b = e.target.closest && e.target.closest("[data-cd]"); if(!b) return;
+  const ds = todayStr(), cur = cdDoc(ds) || { date:ds, ms:0, runningSince:null };
+  if(b.dataset.cd==="abrir"){ openModal(cdModalHtml(), false); return; }
+  if(b.dataset.cd==="empezar"){
+    const otro = cdCorriendo(); if(otro && otro!==ds){ const o = cdDoc(otro); await cdGuardar(otro, Object.assign({}, o, { ms:cdMs(otro), runningSince:null })); }
+    await cdGuardar(ds, Object.assign({}, cur, { date:ds, ms:Number(cur.ms)||0, runningSince:Date.now() }));
+    cdSyncBase(); cdSwMark = -1; try{ ensureAudio(); }catch(_){} try{ requestWakeLock(); }catch(_){}
+    toast("🚶 Caminata en marcha · te aviso cada 10 minutos"); openModal(cdModalHtml(), false); render(); cdTick(); return; }
+  if(b.dataset.cd==="parar"){
+    const ms = cdMs(ds);
+    await cdGuardar(ds, Object.assign({}, cur, { date:ds, ms, runningSince:null, kcal:cdKcal(ms,ds), fin:Date.now() }));
+    try{ swCancelar("cardio"); }catch(_){} if(!runningTimerDate()){ try{ releaseWakeLock(); }catch(_){} }
+    closeModal(); cdTick(); render(); toast(`✅ Caminata guardada · ${Math.round(ms/60000)} min · ${cdKcal(ms,ds)} kcal`); return; }
 });
 /* ======================= ⚡ ACTIVACIÓN =======================
    Botón al lado de "Entreno del día". Arma 5 ejercicios de activación (en un solo lugar: piso,
