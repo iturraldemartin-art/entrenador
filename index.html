@@ -3084,7 +3084,7 @@ function renderHoy(){
   let html = resetBanner + `<div class="stat-row">
     ${mediaTileRadio()}
     <div class="stat stat-phase"><div class="stat-label">Ciclo de peso · ${phRange}</div><div class="stat-val">${PHASES[phNow].title} <small>· ${PHASES[phNow].what}</small></div><div class="stat-foot">${ciNow.ended ? "Resetear rutinas para arrancar un plan nuevo" : `${phLeft<=1?"Última sesión de la fase":"Quedan "+phLeft+" sesiones"} · lun ${fmtShort(nextStart)}: ${nextStart>CYCLE_END ? "⚠️ resetear rutinas" : `${PHASES[phNext].title} (${PHASES[phNext].what})`}`}</div></div>
-    <div class="stat"><div class="stat-label">Tiempo entrenado · mes</div><div class="stat-val">${monthTimeMs>=60000?fmtDur(monthTimeMs):"0 min"}</div><div class="stat-foot">${sessionsThisMonth} sesi${sessionsThisMonth===1?"ón":"ones"} este mes</div></div>
+    <div class="stat"><div class="stat-label">Tiempo entrenado · mes</div><div class="stat-val">${monthTimeMs>=60000?fmtDur(monthTimeMs):"0 min"}</div><div class="stat-foot">${sessionsThisMonth} sesi${sessionsThisMonth===1?"ón":"ones"} este mes${(()=>{ const c = Object.keys(state.cardio||{}).filter(d=>d.startsWith(monthPrefix)).reduce((a,d)=>a+cdMs(d),0); return c>=60000 ? ` · <span style="color:#2ec4b6">🚶 ${fmtDur(c)} de cardio</span>` : ""; })()}</div></div>
     ${mediaTileApps()}
   </div>`;
 
@@ -3149,6 +3149,7 @@ function renderCalendario(){
       ${logged?`<span class="cal-check">✓ Registrado</span>`:""}
       ${inProgress?`<span class="cal-check" style="color:var(--accent)">● En curso</span>`:""}
       ${timerMsFor(c.dateStr)>=60000?`<span class="cal-time">⏱ ${fmtDur(timerMsFor(c.dateStr))}</span>`:""}
+      ${cdMs(c.dateStr)>=60000?`<span class="cal-time" style="color:#2ec4b6">🚶 ${Math.floor(cdMs(c.dateStr)/60000)} min${cdCorriendo()===c.dateStr?" ●":""}</span>`:""}
     </button>`;
   });
 
@@ -3158,9 +3159,9 @@ function renderCalendario(){
   for(let i=0;i<cells.length;i+=7){
     const week = cells.slice(i,i+5).filter(c=>!c.other);
     if(!week.length) continue;
-    let sessions=0, exCount=0, seriesCount=0, timeMs=0;
+    let sessions=0, exCount=0, seriesCount=0, timeMs=0, cdW=0;
     week.forEach(c=>{
-      timeMs += timerMsFor(c.dateStr);
+      timeMs += timerMsFor(c.dateStr); cdW += cdMs(c.dateStr);
       const s = state.sessions[c.dateStr];
       if(sessionHasWork(s) && c.dateStr <= t){
         sessions++;
@@ -3169,7 +3170,7 @@ function renderCalendario(){
       }
     });
     const label = week[0].dateStr.slice(8)+" – "+week[week.length-1].dateStr.slice(8)+" "+MONTHS[m].slice(0,3);
-    weekRows += `<tr><td>Semana ${label}</td><td class="mono">${sessions}</td><td class="mono">${exCount}</td><td class="mono">${seriesCount}</td><td class="mono">${timeMs>=60000?fmtDur(timeMs):"—"}</td></tr>`;
+    weekRows += `<tr><td>Semana ${label}</td><td class="mono">${sessions}</td><td class="mono">${exCount}</td><td class="mono">${seriesCount}</td><td class="mono">${timeMs>=60000?fmtDur(timeMs):"—"}</td><td class="mono" style="color:#2ec4b6">${cdW>=60000?Math.floor(cdW/60000)+" min":"—"}</td></tr>`;
   }
 
   document.getElementById("view-calendario").innerHTML = `
@@ -3183,7 +3184,7 @@ function renderCalendario(){
     ${monthComplianceHtml(y, m)}
     <div class="week-summary">
       <h2 style="font-size:1rem;margin-bottom:6px;">Resumen por semana</h2>
-      <table><thead><tr><th>Semana</th><th>Sesiones</th><th>Ejercicios</th><th>Series totales</th><th>Tiempo</th></tr></thead><tbody>${weekRows}</tbody></table>
+      <table><thead><tr><th>Semana</th><th>Sesiones</th><th>Ejercicios</th><th>Series totales</th><th>Tiempo</th><th>🚶 Cardio</th></tr></thead><tbody>${weekRows}</tbody></table>
     </div>
   `;
 }
@@ -3647,7 +3648,30 @@ function renderProgreso(){
   </section>`;
 
   const root=document.getElementById("view-progreso");
-  root.innerHTML = resumenProgreso()+sec1+sec2+sec3;
+  // ---------- 4. Cardio (caminata) ----------
+  const cdWeeks = (()=>{ const out=[], cur=mondayOf(todayStr()); for(let i=7;i>=0;i--) out.push(addDays(cur,-7*i)); return out; })();
+  const cdMinW = w=>[0,1,2,3,4,5,6].reduce((a,k)=>a+cdMs(addDays(w,k)),0)/60000;
+  const cdVals = cdWeeks.map(w=>Math.floor(cdMinW(w))), cdMax = Math.max(CD_META_SEM, ...cdVals);
+  const cdLast = cdWeeks[cdWeeks.length-1], cdEsta = cdVals[cdVals.length-1];
+  const cdKcalW = [0,1,2,3,4,5,6].reduce((a,k)=>{ const d=addDays(cdLast,k); return a+cdKcal(cdMs(d),d); },0);
+  const cdDias = [0,1,2,3,4,5,6].filter(k=>cdMs(addDays(cdLast,k))>=60000).length;
+  const secCd = `<section class="pg-card">
+    <div class="pg-head"><div><div class="pg-kicker" style="color:#2ec4b6">4 · Cardio</div><h2>🚶 Minutos de caminata por semana</h2>
+      <p class="pg-sub">La meta de salud es ${CD_META_SEM} minutos por semana (por ejemplo, 5 caminatas de 30 minutos).</p></div></div>
+    <div class="pg-tiles">
+      <div class="pg-tile"><div class="pg-tl">Esta semana</div><div class="pg-tv">${cdEsta} <small>de ${CD_META_SEM} min</small></div><span class="pg-vs">${cdEsta>=CD_META_SEM?"✅ meta cumplida":"faltan "+(CD_META_SEM-cdEsta)+" min"}</span></div>
+      <div class="pg-tile"><div class="pg-tl">Días con caminata</div><div class="pg-tv">${cdDias} <small>esta semana</small></div></div>
+      <div class="pg-tile"><div class="pg-tl">Calorías de cardio</div><div class="pg-tv">≈ ${cdKcalW} <small>kcal</small></div><span class="pg-vs">esta semana</span></div>
+    </div>
+    <div style="display:flex;align-items:flex-end;gap:8px;height:170px;margin-top:14px;position:relative;border-bottom:1px solid var(--line);">
+      <div style="position:absolute;left:0;right:0;bottom:${CD_META_SEM/cdMax*150}px;border-top:2px dashed #ffb020;"><span style="position:absolute;right:0;top:-18px;font-size:.72rem;color:#ffb020;">meta ${CD_META_SEM}</span></div>
+      ${cdVals.map((v,i)=>`<div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;" data-tip="Semana ${weekLabel(cdWeeks[i])}: ${v} min">
+        <span class="mono" style="font-size:.72rem;color:var(--ink-2);margin-bottom:3px;">${v||""}</span>
+        <div style="width:100%;max-width:46px;height:${Math.max(v?4:2, v/cdMax*150)}px;border-radius:6px 6px 0 0;background:${v>=CD_META_SEM?"linear-gradient(180deg,#7ee081,#2ec4b6)":v?"linear-gradient(180deg,#2ec4b6,#2e86de)":"var(--surface-2)"};"></div></div>`).join("")}
+    </div>
+    <div style="display:flex;gap:8px;margin-top:4px;">${cdWeeks.map(w=>`<span class="mono" style="flex:1;text-align:center;font-size:.66rem;color:var(--ink-2);">${w.slice(8)}/${w.slice(5,7)}</span>`).join("")}</div>
+  </section>`;
+  root.innerHTML = resumenProgreso()+sec1+sec2+sec3+secCd;
   if(!root.dataset.wired){
     root.dataset.wired="1";
     root.addEventListener("change", e=>{ const k=e.target.dataset && e.target.dataset.pg; if(k){ PG[k]=e.target.value; renderProgreso(); } });
@@ -3687,8 +3711,8 @@ function render(){
   else if(state.view==="guardar") renderGuardar();
 }
 /* ---- Guía fija: cómo subir una actualización a GitHub (para tenerla siempre a mano) ---- */
-const APP_VERSION = "v45";
-const APP_BUILD = "2026-12-02e";   // cambia en cada versión publicada: la app avisa cuando hay una nueva
+const APP_VERSION = "v46";
+const APP_BUILD = "2026-12-02f";   // cambia en cada versión publicada: la app avisa cuando hay una nueva
 const GUIA_PASOS = [
   { t:"Descargar", d:["Tocá el .zip que te pasa Claude","Queda en <b>Descargas</b>"] },
   { t:"Descomprimir", d:["Clic derecho en el zip → <b>Extraer todo</b> → <b>Extraer</b>","Se abre una carpeta con <code>index.html</code>, <code>sw.js</code> y <code>vid</code>"] },
@@ -3747,7 +3771,8 @@ function dayDetailHtml(dateStr){
   const dow = planDow(dateStr);
   const planItems = state.weekPlan[dow] || [];
   const tms = timerMsFor(dateStr);
-  const head = `<div class="modal-head"><div><h2 style="text-transform:capitalize;">${fmtDateLong(dateStr)}</h2>${tms>=60000?`<div class="day-time">⏱ Tiempo de entreno: ${fmtDur(tms)}</div>`:""}`;
+  const cdm = cdMs(dateStr);
+  const head = `<div class="modal-head"><div><h2 style="text-transform:capitalize;">${fmtDateLong(dateStr)}</h2>${tms>=60000?`<div class="day-time">⏱ Tiempo de entreno: ${fmtDur(tms)}</div>`:""}${cdm>=60000?`<div class="day-time" style="color:#2ec4b6">🚶 Caminata: ${Math.floor(cdm/60000)} min · ≈ ${cdKcal(cdm,dateStr)} kcal</div>`:""}`;
 
   if(!entries.length && planItems.length){
     // Vista previa del día planificado: series×reps de la rutina + peso sugerido por el ciclo (base + agregado / base / 50%).
