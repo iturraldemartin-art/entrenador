@@ -276,7 +276,7 @@ td:first-child,th:first-child{text-align:left} td small{color:var(--muted)}
       <label class="lbl" for="mlProd">Producto</label>
       <div class="box"><input id="mlProd" autocomplete="off" placeholder="Ej: modulo abs honda hrv t7tm0"><button class="clr" id="mlProdClr" aria-label="Borrar producto">✕</button></div>
       <div class="mlb"><a id="mlBuscar" target="_blank" rel="noopener">🔎 Precios en ML</a><a id="mlFb" target="_blank" rel="noopener">🔎 Marketplace</a><a id="mlGoo" target="_blank" rel="noopener">🔎 Google</a><a id="mlClaude" target="_blank" rel="noopener" style="color:#fff;background:var(--accent-2);border-color:var(--accent-2)">🤖 Estudio de precios</a></div>
-      <div class="hint">🤖 Estudio de precios: le pide a Claude que busque en ML, Marketplace y la web y te dé mínimo, promedio y máximo en Argentina. Anotá el promedio abajo.</div>
+      <div class="hint">🤖 Estudio de precios: copia el pedido y abre tu proyecto <b>Cambio</b> en Claude. Pegalo (mantené apretado → Pegar) y enviá: te da mínimo, promedio y máximo en Argentina. Anotá el promedio abajo.</div>
     </div>
     <div class="ml2">
       <div><label class="lbl" for="mlRef">Precio en el mercado</label>
@@ -599,6 +599,7 @@ copyBtn("copy","resV","Copiar resultado"); copyBtn("mpCopy","mpV","Copiar total"
   const ENVIO=[[1.5,7990,8590],[2,8290,8790],[3,8890,9590],[4,9790,10890],[5,10790,11890]];
   const PESOS=["Hasta 1,5 kg","1,5 a 2 kg","2 a 3 kg","3 a 4 kg","4 a 5 kg"];
   const CUOTAS6=12.9, MINGRATIS=33000;
+  const ML_PROYECTO="https://claude.ai/code/project/chan_01XnsnrpnThgzCLFSkWmAVZX"; // proyecto "Cambio" en Claude
   const num=el=>{ const n=parse(el.value); return isFinite(n)?n:0; };
   const f0=n=>Math.round(n).toLocaleString("es-AR");
   const peso=$("mlPeso"); PESOS.forEach((t,i)=>peso.add(new Option(t,i)));
@@ -626,7 +627,7 @@ copyBtn("copy","resV","Copiar resultado"); copyBtn("mpCopy","mpV","Copiar total"
     $("mlFb").href=q?`https://www.facebook.com/marketplace/search/?query=${encodeURIComponent(q)}`:"https://www.facebook.com/marketplace/";
     $("mlGoo").href=q?`https://www.google.com/search?tbm=shop&gl=ar&hl=es&q=${encodeURIComponent(q)}`:"https://www.google.com/";
     const est=$("mlProd").value.trim()?`Hacé un estudio de precios en Argentina de: "${q}"${$("mlCosto").value?` (a mí me costó $ ${$("mlCosto").value})`:""}. Buscá en Mercado Libre, Facebook Marketplace, Google y tiendas online confiables, nuevo y usado por separado. Dame en una tabla corta: precio mínimo, promedio y máximo, con 3 o 4 ejemplos y su link. Al final decime a qué precio me conviene publicarlo en Mercado Libre y cuánto me quedaría en mano (comisión 14%, envío gratis si pasa $33.000). Respuesta corta.`:"";
-    $("mlClaude").href=est?`https://claude.ai/new?q=${encodeURIComponent(est)}`:"https://claude.ai/new";
+    $("mlClaude").dataset.q=est; $("mlClaude").href=ML_PROYECTO;
   }
   function calc(){
     Object.assign(M,{prod:$("mlProd").value,ref:$("mlRef").value,costo:$("mlCosto").value,precio:$("mlPrecio").value,peso:peso.value,
@@ -661,7 +662,11 @@ copyBtn("copy","resV","Copiar resultado"); copyBtn("mpCopy","mpV","Copiar total"
   }
   for(const id of ["mlRef","mlCosto","mlPrecio","mlEnvio"]) $(id).addEventListener("input",e=>{ thou(e.target); if(id==="mlEnvio") envioManual=true; calc(); });
   for(const id of ["mlProd","mlCom","mlImp","mlGan"]) $(id).addEventListener("input",calc);
-  $("mlClaude").addEventListener("click",e=>{ if(!$("mlProd").value.trim()){ e.preventDefault(); $("mlProd").focus(); $("mlProd").placeholder="Escribí primero qué querés vender"; } });
+  $("mlClaude").addEventListener("click",e=>{
+    if(!$("mlProd").value.trim()){ e.preventDefault(); $("mlProd").focus(); $("mlProd").placeholder="Escribí primero qué querés vender"; return; }
+    const b=$("mlClaude"); navigator.clipboard?.writeText(b.dataset.q||"").catch(()=>{});
+    const o=b.textContent; b.textContent="✓ Copiado: pegalo en Cambio"; setTimeout(()=>b.textContent=o,4000);
+  });
   peso.addEventListener("change",calc);
   $("mlClasica").onclick=()=>{ M.premium=false; calc(); };
   $("mlPremium").onclick=()=>{ M.premium=true; calc(); };
