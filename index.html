@@ -243,6 +243,10 @@
   .cdm .zn{ display:flex; gap:6px; margin-top:10px; font-size:.74rem; } .cdm .zn span{ flex:1; text-align:center; background:var(--surface-2); border-radius:8px; padding:5px; } .cdm .zn .cur{ outline:2px solid #ffb020; }
   .cdm .cdgo{ width:100%; border:0; border-radius:12px; padding:13px; font-weight:800; font-size:1rem; margin-top:12px; cursor:pointer; background:linear-gradient(135deg,#2ec4b6,#7ee081); color:#00201c; }
   .cdm .cdgo.stop{ background:#e5484d; color:#fff; }
+  .prot-regla{ background:var(--surface-2); border-left:4px solid #7ee081; border-radius:10px; padding:10px 12px; margin-top:12px; font-size:.86rem; }
+  .prot-regla h4{ margin:0 0 4px; font-family:"Rajdhani",sans-serif; font-size:1.05rem; } .prot-regla p{ margin:4px 0; }
+  .prot-regla table{ width:100%; border-collapse:collapse; margin:6px 0; font-size:.82rem; } .prot-regla td{ padding:4px 6px; border-top:1px solid var(--line); }
+  .prot-regla tr.on td{ background:rgba(126,224,129,.14); color:var(--ink); font-weight:600; }
   .act-head{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
   .act-btn{ border:0; border-radius:10px; padding:8px 14px; font-weight:800; font-size:.95rem; cursor:pointer; color:#1a0f00; background:linear-gradient(135deg,#ff7a29,#ffb020); box-shadow:0 0 0 3px rgba(255,122,41,.18); }
   .act-mus{ display:flex; gap:5px; flex-wrap:wrap; margin:6px 0 4px; }
@@ -1584,6 +1588,11 @@ const PATTERN_LABEL = { push:"Empuje", pull:"Tracción", squat:"Sentadilla", hin
 const EX_PHOTO = new Set(["custom_f5861d15-8ddc-45d9-99b2-8bf61e817a49","custom_73a02213-42d8-4472-aa79-6950b8c16759","custom_3c362c5b-d84a-484f-809c-b43549b66c8f","custom_c0f4dad2-e73e-4a41-9e83-08f86d9791ca","custom_93222666-633f-4a25-ade8-7c5111dbd2f3","custom_e0817d8c-79db-41fb-9793-d256c33f2573","custom_02a3762f-dd45-4dac-8bd2-9ae4ae1aa50f","custom_24710b00-613d-486e-b6f1-fb859779f8f8","custom_25d575fb-3256-4c8a-87f0-1acd4982ba2a","custom_37fc84ea-20a9-45cb-9f0f-9c8395ba8db9","custom_44bf03e4-dec7-4d37-ba35-45ba0ee4831d","custom_db11ee42-4214-4778-9017-126c3524dfee","abdominales_maquina", "abduccion_aduccion_maquina", "apertura_inclinada_mancuernas", "bicicleta_fija", "buenos_dias", "cinta_caminata_trote", "cruce_polea", "crunch_abdominal", "crunch_polea_alta", "curl_21", "curl_banco_scott", "curl_banda_elastica", "curl_barra_cerrado", "curl_barra_prono", "curl_biceps_barra_manc", "curl_concentrado", "curl_femoral_sentado", "curl_inverso_barra", "curl_martillo", "curl_muneca_barra", "curl_muneca_inverso", "curl_polea_baja", "dominadas", "elevacion_frontal", "elevacion_lateral", "elevacion_lateral_maquina", "elevacion_lateral_polea", "elevacion_piernas_colgado", "elevacion_rodillas_paralelas", "eliptico", "escalador", "estocada_localizada", "extension_biceps_bayesian", "extension_cuadriceps_maquina", "extension_triceps_polea_cuerda", "extension_triceps_polea_unilateral", "facepull_polea", "femoral_camilla", "femoral_hip_thrust", "flexiones_lastradas", "fondos_banco", "fondos_maquina", "fondos_o_flexiones", "gemelos", "gemelos_prensa", "gemelos_sentado", "giro_ruso", "hack_cuadriceps", "hip_thrust_barra", "jalon_pecho", "jalon_tras_nuca", "pajaro_posterior_mancuernas", "paseo_granjero", "patada_gluteo_polea", "patada_triceps_mancuerna", "pec_deck_contractora", "peso_muerto", "peso_muerto_rumano", "plancha_abdominal", "plancha_lateral", "prensa_piernas", "prensa_una_pierna", "press_arnold", "press_banca_mancuernas", "press_banca_plano", "press_cerrado_banca", "press_declinado", "press_frances_barra", "press_hombro_unilateral_suelo", "press_inclinado_mancuernas", "press_inclinado_maquina", "press_militar", "press_militar_mancuernas", "press_plano_smith", "puente_gluteo_una_pierna", "puente_gluteos", "pullover_polea", "remo_barra", "remo_en_t", "remo_hack_neutro", "remo_hack_prono", "remo_invertido", "remo_mancuerna_un_brazo", "remo_maquina_sentado", "remo_menton", "remo_polea_baja_barra", "remoergometro", "rueda_abdominal", "salto_soga", "sentadilla_bulgara", "sentadilla_frontal", "sentadilla_libre_mancuernas", "sentadilla_smith", "sentadilla_sumo", "step_up_cajon", "trapecio_encogimientos", "triceps_tras_nuca_mancuerna", "triceps_tras_nuca_polea_soga", "zancada_caminando"]);
 // Video propio para ejercicios puntuales (recorte de un video que pasó Martin; crédito al autor).
 const EX_VIDEO = {
+  "custom_566fbc0b-6ac2-4d7d-91b1-c2c299412bba": {"credit": "Video: @jthomas.lifts (Instagram, instagram.com/p/DgTiXSCJFhZ) · Full Shoulder Day", "frames": [{"t": "1 · Abajo", "c": "Sentado con respaldo, mancuernas a la altura de las orejas."}, {"t": "2 · Empuje", "c": "Subí en línea recta sin arquear la espalda."}, {"t": "3 · Arriba", "c": "Brazos casi estirados; bajá controlado."}], "steps": ["Banco con respaldo casi vertical. Mancuernas a la altura de los hombros, palmas hacia adelante.", "Espalda apoyada y abdomen firme: la zona lumbar no se despega.", "Empujá hacia arriba hasta casi estirar los brazos, sin chocar las mancuernas.", "Bajá lento hasta la altura de las orejas.", "1º del circuito: terminás las 10 y pasás directo a las elevaciones laterales."]},
+  "custom_2213ff6c-5bef-42e7-96f0-0ba74fb92d09": {"credit": "Video: @jthomas.lifts (Instagram, instagram.com/p/DgTiXSCJFhZ) · Full Shoulder Day", "frames": [{"t": "1 · Abajo", "c": "Sentado, mancuernas colgando a los costados."}, {"t": "2 · Subida", "c": "Subí los brazos a los costados, codos apenas doblados."}, {"t": "3 · Arriba", "c": "Hasta la altura del hombro; bajá lento."}], "steps": ["Sentado en el mismo banco, espalda apoyada, mancuernas a los costados.", "Codos apenas doblados y fijos.", "Subí los brazos a los costados hasta la altura de los hombros, sin balancear.", "Bajá lento (2 segundos).", "2º del circuito: terminás y pasás directo al pájaro sentado."]},
+  "custom_c39d735e-3b38-4311-8f2e-71cffa0a8621": {"credit": "Video: @jthomas.lifts (Instagram, instagram.com/p/DgTiXSCJFhZ) · Full Shoulder Day", "frames": [{"t": "1 · Inclinado", "c": "Sentado en la punta del banco, pecho sobre los muslos."}, {"t": "2 · Apertura", "c": "Abrí los brazos a los costados apretando la parte de atrás del hombro."}, {"t": "3 · Vuelta", "c": "Bajá lento las mancuernas debajo de las piernas."}], "steps": ["Sentate en la punta del banco y apoyá el pecho cerca de los muslos, espalda recta.", "Mancuernas livianas colgando debajo de las piernas, palmas mirándose.", "Abrí los brazos hacia los costados (como alas) hasta la altura de la espalda, codos apenas doblados.", "Apretá la parte de atrás del hombro 1 segundo y bajá lento.", "3º y último del circuito: descansás 1 minuto y arrancás la vuelta siguiente."]},
+  "custom_ff28e67a-3aa8-42a9-8645-1ea9ae0e8ea4": {"credit": "Video: @jthomas.lifts (Instagram, instagram.com/p/DgTiXSCJFhZ) · Full Shoulder Day · recortado al face pull desde abajo", "frames": [{"t": "1 · Abajo", "c": "Soga en la polea BAJA, brazos estirados hacia abajo."}, {"t": "2 · Tirón", "c": "Tirá la soga hacia arriba, hacia la cara, abriendo los codos."}, {"t": "3 · Arriba", "c": "Codos altos y abiertos; bajá lento."}], "steps": ["Poné la soga en la polea BAJA (abajo de todo). Parate de frente, pies al ancho de los hombros.", "Agarrá las puntas de la soga con los brazos estirados hacia abajo.", "Tirá hacia arriba llevando la soga hacia la cara: los codos suben y se abren hacia afuera.", "Arriba apretá los hombros y la espalda alta 1 segundo.", "Bajá lento sin dejar que la pesa te tire. Sin balancear el cuerpo."]},
+  "custom_9d9b4076-429b-4254-87b7-21b33c568fa4": {"credit": "Video: @jthomas.lifts (Instagram, instagram.com/p/DgTiXSCJFhZ) · Full Shoulder Day · recortado a la lateral en polea", "frames": [{"t": "1 · Abajo", "c": "Agarradera en la polea baja, mano adelante de la cadera."}, {"t": "2 · Subida", "c": "Subí el brazo al costado con el codo apenas doblado."}, {"t": "3 · Arriba", "c": "Hasta la altura del hombro; bajá lento."}], "steps": ["Polea BAJA con agarradera (manija). Parate de costado a la polea y agarrá con la mano de afuera.", "La mano arranca adelante de la cadera, cruzando un poco el cuerpo.", "Subí el brazo al costado hasta la altura del hombro, codo apenas doblado.", "Bajá lento: la polea tira todo el recorrido y trabaja el costado del hombro (da ancho).", "10 con un brazo y 10 con el otro = 1 serie."]},
   "custom_828475bb-79b8-4048-9378-ee5c3d8bddc0": {"credit": "Video: Dfxp36Iu6KY (Instagram, instagram.com/p/Dfxp36Iu6KY) · recortado al press a una mano", "frames": [{"t": "1 · Arriba", "c": "Brazo estirado sobre la cabeza, la otra mano en el abdomen."}, {"t": "2 · Bajada", "c": "Bajá la mancuerna controlada hasta la altura de la oreja."}, {"t": "3 · Abajo", "c": "Mancuerna al costado de la cara, codo apenas adelante."}], "steps": ["De pie (o sentado), una mancuerna en una mano a la altura del hombro; la otra mano en el abdomen para sentir que no te arqueás.", "Abdomen y glúteos firmes: el cuerpo no se inclina hacia el costado.", "Empujá la mancuerna hacia arriba en línea recta hasta estirar el brazo.", "Bajá lento (2 segundos) hasta la altura de la oreja.", "Hacé las 10 con un brazo y después las 10 con el otro: eso es 1 serie."]},
   "custom_2a709f7b-9650-4a4c-8723-489ecf05e75e": {"credit": "Video: @travyjsmith (Instagram, instagram.com/p/DfqopsnAage) · técnica de Charles Glass", "frames": [{"t": "1 · Arriba", "c": "Brazos estirados al frente a la altura de los hombros."}, {"t": "2 · Giro", "c": "Arriba girá las mancuernas hacia adentro (palmas al piso)."}, {"t": "3 · Vuelta", "c": "Volvé a palmas enfrentadas y bajá a los muslos."}], "steps": ["Sentado, mancuernas MUY livianas apoyadas en los muslos, palmas enfrentadas.", "Subí los brazos estirados al frente hasta la altura de los hombros.", "Arriba, girá las mancuernas hacia adentro (palmas mirando al piso).", "Volvé a girarlas (palmas enfrentadas) y bajalas lento a los muslos.", "Va al final del hombro para quemar: poco peso, 8 a 12 repeticiones, sin balancear."]},
   "press_militar_mancuernas": {"credit": "Video: @tilmonkeaton (Instagram, instagram.com/p/DexNz34SZHI) · recortado al press", "frames": [{"t": "1 · Arriba", "c": "Brazos casi estirados sobre la cabeza, mancuernas apenas juntas."}, {"t": "2 · Bajada", "c": "Bajá controlado hasta que las mancuernas queden a la altura de las orejas."}, {"t": "3 · Empuje", "c": "Subí en línea recta sin arquear la espalda baja."}], "steps": ["Sentado en banco con respaldo bien vertical (o parado), una mancuerna en cada mano a la altura de los hombros, palmas hacia adelante.", "Abdomen firme y espalda apoyada: la zona lumbar no se arquea.", "Empujá las mancuernas hacia arriba en línea recta hasta casi estirar los brazos, sin chocarlas.", "Bajá lento (2 segundos) hasta que queden a la altura de las orejas.", "Codos un poco hacia adelante, no abiertos del todo hacia los costados: cuida el hombro."]},
@@ -3014,7 +3023,15 @@ function buildDayEditState(dateStr){
   }else{
     const planned = state.weekPlan[dow] || [];
     // progressive overload: series/reps del plan, peso de la última vez — solo hay que ajustar el peso hacia arriba.
-    entries = planned.map(it=> Object.assign({exerciseId: it.exerciseId}, prefillEntry(it.exerciseId, dateStr, it.sets, it.reps)));
+    entries = planned.map(it=>{ const en = Object.assign({exerciseId: it.exerciseId}, prefillEntry(it.exerciseId, dateStr, it.sets, it.reps));
+      // circuito fijo en la rutina: { circuito:[{id, reps}] } → el día arranca con el circuito armado
+      if(Array.isArray(it.circuito) && it.circuito.length>1){
+        en.circuito = { items: it.circuito.map(c=>{ const last = (()=>{ try{ return lastSessionFor(c.id, dateStr); }catch(_){ return null; } })(); return { exerciseId:c.id, reps:String(c.reps||it.reps||10), peso: last && last.peso ? String(last.peso) : "" }; }),
+          vueltas: Number(it.sets)||4, hechas:[], editando:false };
+        en.series = String(Number(it.sets)||4);
+        try{ circSync(en); }catch(_){}
+      }
+      return en; });
   }
   return { dateStr, entries, notes: existing?(existing.notes||""):"" };
 }
@@ -3711,8 +3728,8 @@ function render(){
   else if(state.view==="guardar") renderGuardar();
 }
 /* ---- Guía fija: cómo subir una actualización a GitHub (para tenerla siempre a mano) ---- */
-const APP_VERSION = "v47";
-const APP_BUILD = "2026-12-09a";   // cambia en cada versión publicada: la app avisa cuando hay una nueva
+const APP_VERSION = "v49";
+const APP_BUILD = "2026-12-11a";   // cambia en cada versión publicada: la app avisa cuando hay una nueva
 const GUIA_PASOS = [
   { t:"Descargar", d:["Tocá el .zip que te pasa Claude","Queda en <b>Descargas</b>"] },
   { t:"Descomprimir", d:["Clic derecho en el zip → <b>Extraer todo</b> → <b>Extraer</b>","Se abre una carpeta con <code>index.html</code>, <code>sw.js</code> y <code>vid</code>"] },
@@ -4358,7 +4375,7 @@ document.body.addEventListener("click", async (e)=>{
     const newerSameDow = Object.keys(state.sessions).some(d=> d>dayDraft.dateStr && planDow(d)===dowSaved && sessionHasWork(state.sessions[d]));
     let planMsg = "";
     if(!newerSameDow && dayDraft.entries.length){
-      const newPlan = dayDraft.entries.map(en=>({ exerciseId:en.exerciseId, sets:Number(en.series)||3, reps:Number(en.reps)||10 }));
+      const newPlan = dayDraft.entries.map(en=> en.circuito && (en.circuito.items||[]).length>1 ? { exerciseId:en.circuito.items[0].exerciseId||en.exerciseId, sets:Number(en.circuito.vueltas)||4, reps:Number(en.circuito.items[0].reps)||10, circuito: en.circuito.items.filter(i=>i.exerciseId).map(i=>({ id:i.exerciseId, reps:Number(i.reps)||10 })) } : ({ exerciseId:en.exerciseId, sets:Number(en.series)||3, reps:Number(en.reps)||10 }));
       if(JSON.stringify(newPlan)!==JSON.stringify(state.weekPlan[dowSaved]||[])){
         const wp = Object.assign({}, state.weekPlan); wp[dowSaved] = newPlan;
         await saveWeekPlan(wp);
@@ -5219,7 +5236,34 @@ const ALI_FOODS = [
  ["Helado de crema",210,3.5,25,11,150,"cucurucho"],["Alfajor de chocolate",450,5,60,21,50,"unidad"],
 ];
 let aliData = {}, aliDate = null, aliSaveT = null;
-const ALI_CFG_DEF = { kcal:2200, p:150, c:230, f:70, agua:8, sexo:"h", edad:52, altura:"", peso:"", act:"1.55", meta:"mant" };
+
+/* ======================= 📏 REGLA DE PROTEÍNA (pedida por Martin, dic 2026) =======================
+   Fuente: Jessica Rivas, Lic. en Nutrición (Infobae, reel "¿Proteína en todo?", instagram.com/p/DgyFkEbqDst).
+   · Personas que NO son deportistas: 1,3–1,4 g de proteína por kilo de peso alcanza ("estamos bárbaros").
+     No hace falta 1,6 g o más, ni agregarle proteína a todo.
+   · Para bajar grasa: bajar sobre todo las grasas; no temerle a los carbohidratos
+     (1 g de proteína y 1 g de carbohidrato = 4 kcal, es lo mismo).
+   · Mucha proteína sin carbohidratos NO construye músculo: la proteína se usa como energía.
+   · Siempre un plan personalizado para cada persona.
+   Clasificación (perfil × edad) que usa la app para la proteína diaria: */
+const PROT_PERFILES = { sed:"No entrena", gym:"Entrena (gimnasio, sin competir)", comp:"Deportista que compite" };
+const PROT_TABLA = [   // [perfil, edad desde, edad hasta, g/kg, por qué]
+  ["sed", 18, 49, 1.3, "Regla de la nutricionista: 1,3–1,4 g/kg para no deportistas."],
+  ["sed", 50, 120, 1.4, "Desde los 50 se usa el tope (1,4) para cuidar el músculo."],
+  ["gym", 18, 49, 1.4, "Entrena pero no compite: tope de la regla, 1,4 g/kg."],
+  ["gym", 50, 120, 1.4, "Entrena y tiene 50+: 1,4 g/kg, sin pasarse."],
+  ["comp", 18, 120, 1.8, "Solo deportistas de competencia van por encima de 1,6 g/kg."],
+];
+const PROT_REGLA_TXT = "Regla de proteína (Lic. Jessica Rivas): no deportistas 1,3-1,4 g por kilo; mucha proteína sin carbohidratos no construye músculo; para bajar grasa se bajan las grasas, no los carbohidratos.";
+function protRegla(c){ c = c || aliCfg; const ed = aliN(c.edad) || 40, pf = PROT_PERFILES[c.perfil] ? c.perfil : "gym";
+  const r = PROT_TABLA.find(x=>x[0]===pf && ed>=x[1] && ed<=x[2]) || PROT_TABLA[2];
+  return { perfil:pf, gkg:r[3], porque:r[4], edad:ed }; }
+function protReglaHtml(){ const r = protRegla(); const fila = x=> `<tr class="${x[0]===r.perfil && r.edad>=x[1] && r.edad<=x[2] ? "on":""}"><td>${PROT_PERFILES[x[0]]}</td><td>${x[2]>=120? x[1]+"+" : x[1]+"–"+x[2]} años</td><td class="mono"><b>${String(x[3]).replace(".",",")} g/kg</b></td></tr>`;
+  return `<div class="prot-regla"><h4>📏 Regla de proteína</h4>
+    <p>Según la Lic. en Nutrición <b>Jessica Rivas</b>: si no sos deportista de competencia, <b>1,3–1,4 g por kilo</b> alcanza. Mucha proteína sin carbohidratos no construye músculo. Para bajar grasa se bajan las <b>grasas</b>, no los carbohidratos.</p>
+    <table>${PROT_TABLA.map(fila).join("")}</table>
+    <p class="af-muted">Vos: <b>${PROT_PERFILES[r.perfil]}</b>, ${r.edad} años → <b>${String(r.gkg).replace(".",",")} g por kilo</b>. ${r.porque}</p></div>`; }
+const ALI_CFG_DEF = { kcal:2200, p:150, c:230, f:70, agua:8, sexo:"h", edad:52, altura:"", peso:"", act:"1.55", meta:"mant", perfil:"gym" };
 let aliCfg = Object.assign({}, ALI_CFG_DEF);
 const aliUI = { draft:null, busy:false, err:"", file:null, q:"", cfgOpen:false, abort:null };
 let aliSample, aliImgOk = false;
@@ -5453,11 +5497,13 @@ function aliCfgPanel(){
         <div class="field"><label>Peso (kg)</label><input type="number" step="0.1" data-alic="peso" value="${esc(c.peso||aliUltimoPeso()||"")}"></div>
         <div class="field"><label>Actividad</label><select data-alic="act">
           ${[["1.2","Sedentario"],["1.375","Entreno 1-3 días"],["1.55","Entreno 3-5 días"],["1.725","Entreno 6-7 días"]].map(([v,l])=>`<option value="${v}" ${String(c.act)===v?"selected":""}>${l}</option>`).join("")}</select></div>
+        <div class="field"><label>Perfil</label><select data-alic="perfil">${Object.entries(PROT_PERFILES).map(([v,l])=>`<option value="${v}" ${(c.perfil||"gym")===v?"selected":""}>${l}</option>`).join("")}</select></div>
         <div class="field"><label>Meta</label><select data-alic="meta">
           ${[["perder","Bajar grasa"],["mant","Mantener"],["ganar","Ganar músculo"]].map(([v,l])=>`<option value="${v}" ${c.meta===v?"selected":""}>${l}</option>`).join("")}</select></div>
       </div>
       <button class="btn btn-sm btn-primary" data-ali="calc">Calcular y usar</button>
-      <p class="af-muted" style="margin:6px 0 0;">Fórmula Mifflin-St Jeor. Proteína 1,8-2 g por kilo, grasas 25% de las calorías y el resto carbohidratos. Es una guía, no reemplaza a un nutricionista.</p>
+      <p class="af-muted" style="margin:6px 0 0;">Fórmula Mifflin-St Jeor. Proteína según la regla (perfil y edad), grasas 22% si bajás grasa (27% si no) y el resto carbohidratos (mínimo 130 g). Es una guía, no reemplaza a un nutricionista.</p>
+      ${protReglaHtml()}
     </details>
   </div>`;
 }
@@ -5663,7 +5709,7 @@ document.addEventListener("change", e=>{
   }
   if(ds.alic){
     aliCfg[ds.alic] = e.target.type==="number" ? aliN(e.target.value) : e.target.value;
-    aliSaveCfg(); if(["kcal","p","c","f","agua","pesoObj"].includes(ds.alic)) renderAlimentacion();
+    aliSaveCfg(); if(["kcal","p","c","f","agua","pesoObj","perfil"].includes(ds.alic)) renderAlimentacion();
   }
 });
 document.addEventListener("click", async e=>{
@@ -5686,7 +5732,7 @@ document.addEventListener("click", async e=>{
     if(!kg || !cm || !ed){ toast("Completá edad, altura y peso"); return; }
     const bmr = 10*kg + 6.25*cm - 5*ed + (c.sexo==="m"?-161:5);
     const kcal = Math.round(bmr*aliN(c.act||1.55)*(c.meta==="perder"?0.85:c.meta==="ganar"?1.1:1)/10)*10;
-    const p = Math.round(kg*(c.meta==="perder"?2:1.8)), f = Math.round(kcal*0.25/9), cc = Math.max(0, Math.round((kcal-p*4-f*9)/4));
+    const p = Math.round(kg*protRegla().gkg), f = Math.round(kcal*(c.meta==="perder"?0.22:0.27)/9), cc = Math.max(130, Math.round((kcal-p*4-f*9)/4));
     Object.assign(aliCfg, { kcal, p, f, c:cc, peso:kg }); aliSaveCfg(); toast(`Objetivo: ${kcal} kcal · P ${p} · C ${cc} · G ${f}`);
     return renderAlimentacion();
   }
@@ -6577,9 +6623,9 @@ function mtPlan(){
   const semanas = ritmo ? Math.abs(dif)/ritmo : 0;
   const fecha = new Date(); fecha.setDate(fecha.getDate()+Math.round(semanas*7));
   const pesoRef = quiere<0 ? Math.max(obj, p.kg*0.85) : p.kg;          // proteína sobre un peso "de referencia"
-  const prot = Math.round(pesoRef * (quiere<0 ? 2 : 1.8) / 5)*5;
-  const gras = Math.round(kcal*0.27/9/5)*5;
-  const carb = Math.max(80, Math.round((kcal - prot*4 - gras*9)/4/5)*5);
+  const prot = Math.round(pesoRef * protRegla().gkg / 5)*5;                // regla de proteína (perfil × edad)
+  const gras = Math.round(kcal*(quiere<0 ? 0.22 : 0.27)/9/5)*5;          // para bajar grasa: bajar las grasas
+  const carb = Math.max(130, Math.round((kcal - prot*4 - gras*9)/4/5)*5); // nunca proteína sin hidratos
   return { s, t, p, obj, dif, quiere, ritmo, semanas, fecha, kcal, prot, gras, carb };
 }
 /* 🔥 Armá tu déficit calórico (en Mi plan, al lado del peso).
@@ -6690,8 +6736,9 @@ function p90DatosHtml(hoy){
       <div class="field"><label>Sexo</label><select data-alic="sexo"><option value="h" ${c.sexo==="h"?"selected":""}>Hombre</option><option value="m" ${c.sexo==="m"?"selected":""}>Mujer</option></select></div>
       <div class="field"><label>Sueño (h/noche)</label><input type="number" step="0.5" data-alic="sueno" value="${e(c.sueno)}" placeholder="horas"></div>
       <div class="p90-dato"><small>Peso hoy</small><b>${p ? String(p.kg).replace(".",",")+" kg" : "—"}</b></div>
+      <div class="field"><label>Perfil</label><select data-alic="perfil">${Object.entries(PROT_PERFILES).map(([v,l])=>`<option value="${v}" ${(c.perfil||"gym")===v?"selected":""}>${l}</option>`).join("")}</select></div>
       <div class="p90-dato"><small>Entrena</small><b>Lun a vie</b></div>
-    </div></div>`;
+    </div>${protReglaHtml()}</div>`;
 }
 function p90Lunes(ds){ const d = dsToDate(ds), g = (d.getDay()+6)%7; return addDays(ds, -g); }
 function p90Sem(lun){
@@ -6817,6 +6864,7 @@ Persona: ${aliCfg.edad?aliCfg.edad+" años, ":""}${aliCfg.sexo==="m"?"mujer":"ho
 Días:
 ${dias}
 Observaciones de la persona (respetalas): ${MIA.cfg.obs ? MIA.cfg.obs : "ninguna"}
+${PROT_REGLA_TXT} Combiná siempre proteína con carbohidratos en cada comida.
 Variá las comidas entre días. Sin diagnósticos médicos.
 Respondé SOLO JSON con esta forma: {"dias":{"lun":{"comidas":[{"c":"Desayuno","t":"detalle con cantidades"}],"kcal":0,"p":0,"c":0,"g":0}}${soloDia?"":`,"compras":["ingrediente con cantidad aproximada para la semana"]`}}. No incluyas los días LIBRE.`;
 }
