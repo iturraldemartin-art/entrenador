@@ -13,16 +13,23 @@ jobs:
       - name: Bajar cotizaciones y guardarlas en la rama datos
         run: |
           set -e
-          curl -sS -m 30 -A "Mozilla/5.0 simulador-cambio" https://api.comparapix.ar/quotes -o q.json
           python3 - <<'PY'
           import json, datetime
-          d = json.load(open("q.json"))
-          def ars(k):
-              for q in d.get(k, {}).get("quotes", []):
-                  if q.get("symbol") == "BRLARS": return round(q["buy"], 2)
-          out = {"cocos": ars("cocos"), "arq": ars("arq"),
-                 "ts": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")}
           import re, urllib.request
+          # ARQ: API pública de su propia web (arqfinance.com/es-AR/pix-travel).
+          # Real Pix en pesos = ask USDC/ARS ÷ bid USDC/BRL (la misma cuenta que hace su calculadora).
+          # comparapix.ar cerró su API a otras apps en 12/2026: Cocos queda vacío hasta tener una fuente permitida.
+          def arq():
+              try:
+                  t = lambda c: json.load(urllib.request.urlopen(urllib.request.Request(
+                      "https://api.arqfinance.com/v1/tickers?currencies=" + c,
+                      headers={"User-Agent": "Mozilla/5.0 simulador-cambio"}), timeout=30))[0]
+                  v = float(t("ARS")["ask"]) / float(t("BRL")["bid"])
+                  return round(v, 2) if 50 < v < 5000 else None
+              except Exception as e:
+                  print("arq:", e)
+          out = {"cocos": None, "arq": arq(),
+                 "ts": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")}
           try:
               req = urllib.request.Request("https://www.rava.com/perfil/RIESGO%20PAIS", headers={"User-Agent": "Mozilla/5.0"})
               h = urllib.request.urlopen(req, timeout=30).read().decode("utf-8", "ignore")
